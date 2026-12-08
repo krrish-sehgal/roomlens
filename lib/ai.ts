@@ -1,6 +1,8 @@
 import type {
   Category,
+  FloorStats,
   OpenSpot,
+  PlaceResponse,
   Product,
   Provider,
   RenderResponse,
@@ -191,8 +193,7 @@ export async function analyzeRoomImage(
   return normalizeAnalysis(await extractJson(res));
 }
 
-function renderPrompt(product: Product, spot: OpenSpot): string {
-  return `Edit this room photo: place this exact ${product.category.replace("-", " ")} (${product.material}, ${product.name}) into the scene around the ${spot.hint}, sitting on the floor naturally with correct perspective and scale (it is ${product.dimensions.w}cm wide). Match the room's lighting and shadows. Photorealistic, keep every other element of the photo unchanged.`;
+function renderPrompt(product: Product, spot: OpenSpot): string {  return `Edit this room photo: place this exact ${product.category.replace("-", " ")} (${product.material}, ${product.name}) into the scene around the ${spot.hint}, sitting on the floor naturally with correct perspective and scale (it is ${product.dimensions.w}cm wide). Match the room's lighting and shadows. Photorealistic, keep every other element of the photo unchanged.`;
 }
 
 export async function renderInRoom(
@@ -280,4 +281,151 @@ export async function renderInRoom(
       note: "Set a valid API key to get photorealistic in-room renders.",
     };
   }
+}
+
+const PLACE_PROMPT = (stats: FloorStats, product: Product) => `You are a spatial layout planner for furniture placement, in the style of LayoutGPT: reason over structured geometry, output structured JSON.
+
+You receive a room photo, scene geometry MEASURED by a monocular depth model, and one product. Decide where this product should stand in the photo.
+
+Measured scene geometry (computed from a real depth scan — trust these numbers, do not re-derive them):
+- horizonY: floor/wall boundary as a fraction of image height. The floor lies BELOW this line.
+- nearMeters: approximate distance (m) from the camera to the bottom edge of the frame.
+- floorCoverage / wallCoverage: fraction of the image that is floor / wall${stats.segmented ? " (from a segmentation model)" : " (unavailable)"}.
+${JSON.stringify({
+  horizonY: Number(stats.horizonY.toFixed(3)),
+  nearMeters: Number(stats.nearMeters.toFixed(2)),
+  floorCoverage: stats.floorCoverage,
+  wallCoverage: stats.wallCoverage,
+})}
+
+Product to place: ${product.name} (${product.category.replace("-", " ")}), real footprint ${product.dimensions.w} x ${product.dimensions.d} cm, height ${product.dimensions.h} cm, style ${product.style}.
+
+Placement rules:
+1. (x, y) is the base point where the product's feet touch the floor. y must be strictly BELOW the horizon (y > horizonY + 0.05) and at most 0.96.
+2. Apparent size is computed automatically from the depth scan at the base point — never use position to fake size. Choose position purely by interior-design logic: sightlines, breathing room, walkway clearance.
+3. Do not overlap existing furniture. Prefer the largest clear floor patch that suits the product's purpose.
+4. flip: set true only if the product reads better mirrored toward the room's focal point.
+5. wallAdjacency: "against-wall" if a designer would push this piece against a wall in this room, else "free-standing".
+
+Reply with ONLY this JSON:
+{"x": 0-1, "y": 0-1, "flip": true|false, "wallAdjacency": "against-wall"|"free-standing", "reasoning": "one confident sentence a shopper would enjoy", "spotHint": "3-6 words describing where it lands"}`;
+
+function normalizePlacement(raw: Record<string, unknown>): Omit<
+  PlaceResponse,
+  "provider"
+> {
+  const clamp = (n: unknown, dflt: number) =>
+    typeof n === "number" && Number.isFinite(n) ? n : dflt;
+  return {
+    placement: {
+      x: Math.min(0.95, Math.max(0.05, clamp(raw.x, 0.5))),
+      y: Math.min(0.96, Math.max(0.15, clamp(raw.y, 0.88))),
+      flip: raw.flip === true,
+    },
+    reasoning:
+      typeof raw.reasoning === "string" ? raw.reasoning.slice(0, 200) : "",
+    spotHint: typeof raw.spotHint === "string" ? raw.spotHint.slice(0, 60) : "",
+    wallAdjacency: raw.wallAdjacency === "free-standing" ? "free-standing" : "against-wall",
+  };
+}
+
+async function geminiPlace(
+  imageDataUrl: string,
+  product: Product,
+  stats: FloorStats,
+  model: string,
+): Promise<Omit<PlaceResponse, "provider">> {
+  const { mime, data } = parseDataUrl(imageDataUrl);
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-goog-api-key": process.env.GEMINI_API_KEY!,
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              { text: PLACE_PROMPT(stats, product) },
+              { inline_data: { mime_type: mime, data } },
+            ],
+          },
+        ],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.4 },
+      }),
+      signal: AbortSignal.timeout(30000),
+    },
+  );
+  return normalizePlacement(await extractJson(res));
+}
+
+export async function placeInRoom(
+  imageDataUrl: string,
+  product: Product,
+  stats: FloorStats,
+): Promise<PlaceResponse> {
+  const provider = activeProvider();
+  if (provider === "demo") {
+    return {
+      provider,
+      placement: mockPlacement(product, { x: 0.5, y: 0.9, w: 0.35, forCategory: product.category, hint: "open floor" }, seedFrom(imageDataUrl)),
+      reasoning: "Demo mode — using a centred floor placement.",
+      spotHint: "centre floor",
+      wallAdjacency: "free-standing",
+    };
+  }
+  const models =
+    provider === "gemini"
+      ? [GEMINI_ANALYZE_MODEL, GEMINI_FALLBACK_MODEL]
+      : [];
+  let lastErr = "";
+  for (const model of models) {
+    try {
+      return { provider, ...(await geminiPlace(imageDataUrl, product, stats, model)) };
+    } catch (err) {
+      lastErr = String(err).slice(0, 140);
+    }
+  }
+  if (provider === "openai") {
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          max_tokens: 400,
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: "user",
+              content: [
+                { type: "text", text: PLACE_PROMPT(stats, product) },
+                { type: "image_url", image_url: { url: imageDataUrl, detail: "low" } },
+              ],
+            },
+          ],
+        }),
+        signal: AbortSignal.timeout(30000),
+      });
+      return {
+        provider,
+        ...(await normalizePlacement(await extractJson(res))),
+      };
+    } catch (err) {
+      lastErr = String(err).slice(0, 140);
+    }
+  }
+  return {
+    provider,
+    placement: { x: 0.5, y: Math.min(0.94, stats.horizonY + 0.24), flip: false },
+    reasoning: "Planner unavailable — placed on the open floor below the horizon.",
+    spotHint: "open floor",
+    wallAdjacency: "free-standing",
+    fallback: `live placement failed (${lastErr}) — geometric default used`,
+  };
 }

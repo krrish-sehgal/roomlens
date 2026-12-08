@@ -6,8 +6,11 @@ import RecommendationCard from "@/components/recommendation-card";
 import RoomPreview from "@/components/room-preview";
 import RoomProfile from "@/components/room-profile";
 import { rankProducts } from "@/lib/match";
+import { analyzeScene, depthToCanvas, type SceneScan } from "@/lib/vision-client";
 import type {
   AnalyzeResponse,
+  PlaceResponse,
+  Placement,
   Recommendation,
   RenderResponse,
 } from "@/lib/types";
@@ -41,6 +44,19 @@ export default function Home() {
     loading: boolean;
     response: RenderResponse | null;
   }>({ loading: false, response: null });
+  const [sceneScan, setSceneScan] = useState<SceneScan | null>(null);
+  const [scanLoading, setScanLoading] = useState(false);
+  const [depthUrl, setDepthUrl] = useState<string | null>(null);
+  const [placeMeta, setPlaceMeta] = useState<{
+    reasoning: string;
+    spotHint: string;
+    wallAdjacency: string;
+  }>({ reasoning: "", spotHint: "", wallAdjacency: "free-standing" });
+  const [placement, setPlacement] = useState<Placement>({
+    x: 0.5,
+    y: 0.9,
+    flip: false,
+  });
   const [lineIdx, setLineIdx] = useState(0);
 
   const recs = useMemo(
@@ -62,6 +78,16 @@ export default function Home() {
     setStage("analyzing");
     setResult(null);
     setSelected(null);
+    setSceneScan(null);
+    setDepthUrl(null);
+    setScanLoading(true);
+    void analyzeScene(dataUrl)
+      .then((scan) => {
+        setSceneScan(scan);
+        setDepthUrl(depthToCanvas(scan.depth).toDataURL("image/png"));
+      })
+      .catch(() => null)
+      .finally(() => setScanLoading(false));
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -81,20 +107,38 @@ export default function Home() {
   const placeInRoom = async (rec: Recommendation) => {
     if (!image) return;
     setSelected(rec);
-    setRender({ loading: true, response: null });
+    setRender({ loading: false, response: null });
+    let scan = sceneScan;
+    if (!scan) {
+      setScanLoading(true);
+      scan = await analyzeScene(image).catch(() => null);
+      if (scan) setSceneScan(scan);
+      setScanLoading(false);
+    }
     try {
-      const res = await fetch("/api/render", {
+      const res = await fetch("/api/place", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           image,
           product: rec.product,
-          spot: rec.placement,
+          floorStats: scan?.floor ?? { horizonY: 0.55, nearDisparity: 0.4, nearMeters: 1.4, floorCoverage: null, wallCoverage: null, segmented: false },
         }),
       });
-      setRender({ loading: false, response: (await res.json()) as RenderResponse });
+      const json = (await res.json()) as PlaceResponse & { error?: string };
+      if (json.error || !json.placement) throw new Error(json.error);
+      setPlacement(json.placement);
+      setPlaceMeta({
+        reasoning: json.reasoning ?? "",
+        spotHint: json.spotHint ?? "",
+        wallAdjacency: json.wallAdjacency ?? "free-standing",
+      });
     } catch {
-      setRender({ loading: false, response: null });
+      setPlaceMeta({
+        reasoning: "Planner unavailable — drag to position manually.",
+        spotHint: "",
+        wallAdjacency: "free-standing",
+      });
     }
   };
 
@@ -195,9 +239,22 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-3xl border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={image} alt="Your room" className="w-full" />
+              {depthUrl && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={depthUrl}
+                  alt="Depth scan"
+                  className="absolute inset-0 h-full w-full object-cover opacity-80"
+                />
+              )}
               <div className="scanline" />
             </div>
-            <div className="mt-4 space-y-2">
+            <p className="mt-3 text-sm text-accent">
+              {depthUrl
+                ? "Depth scan built — measuring floor plane and furniture positions…"
+                : "Reading the room — building the depth scan…"}
+            </p>
+            <div className="mt-2 space-y-2">
               <div className="shimmer h-4 w-2/3 rounded-full" />
               <div className="shimmer h-4 w-1/2 rounded-full" />
               <p className="pt-2 text-sm text-accent">{ANALYZING_LINES[lineIdx]}</p>
@@ -212,7 +269,7 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={image} alt="Your room" className="w-full" />
               </div>
-              <RoomProfile analysis={result.analysis} />
+              <RoomProfile analysis={result.analysis} scan={sceneScan} />
             </div>
 
             <div className="space-y-4">
@@ -241,9 +298,17 @@ export default function Home() {
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
           <RoomPreview
+            key={selected.product.id}
             imageDataUrl={image!}
             product={selected.product}
+            placement={placement}
+            reasoning={placeMeta.reasoning}
+            spotHint={placeMeta.spotHint}
+            wallAdjacency={placeMeta.wallAdjacency}
+            sceneScan={sceneScan}
+            scanLoading={scanLoading}
             render={render}
+            onMove={(p) => setPlacement(p)}
             onBack={() => setSelected(null)}
           />
         </div>

@@ -2,19 +2,54 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+function loadImgElement(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("decode failed"));
+    img.src = src;
+  });
+}
+
 async function toScaledDataUrl(source: Blob | HTMLVideoElement, max = 1600): Promise<string> {
-  const bitmap =
-    source instanceof Blob
-      ? await createImageBitmap(source)
-      : source;
-  const scale = Math.min(1, max / bitmap.width);
-  const w = Math.round(bitmap.width * scale);
-  const h = Math.round(bitmap.height * scale);
+  let drawable: CanvasImageSource;
+  let width: number;
+  let height: number;
+  let objectUrl: string | null = null;
+  if (source instanceof Blob) {
+    objectUrl = URL.createObjectURL(source);
+    try {
+      const img = await loadImgElement(objectUrl);
+      drawable = img;
+      width = img.naturalWidth;
+      height = img.naturalHeight;
+    } catch {
+      try {
+        const bitmap = await createImageBitmap(source);
+        drawable = bitmap;
+        width = bitmap.width;
+        height = bitmap.height;
+      } catch {
+        throw new Error(
+          "This image format can't be read here — export it as JPG or PNG and try again.",
+        );
+      }
+    }
+  } else {
+    drawable = source;
+    width = source.videoWidth;
+    height = source.videoHeight;
+  }
+  const scale = Math.min(1, max / width);
+  const w = Math.round(width * scale);
+  const h = Math.round(height * scale);
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, w, h);
-  return canvas.toDataURL("image/jpeg", 0.85);
+  canvas.getContext("2d")!.drawImage(drawable, 0, 0, w, h);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  return dataUrl;
 }
 
 export default function CaptureStage({
@@ -63,15 +98,23 @@ export default function CaptureStage({
 
   const capture = async () => {
     if (!videoRef.current?.videoWidth) return;
-    const dataUrl = await toScaledDataUrl(videoRef.current);
-    stopCamera();
-    onImage(dataUrl);
+    try {
+      const dataUrl = await toScaledDataUrl(videoRef.current);
+      stopCamera();
+      onImage(dataUrl);
+    } catch (err) {
+      setErr(String(err instanceof Error ? err.message : err));
+    }
   };
 
   const handleFile = async (file: File | undefined | null) => {
     if (!file || !file.type.startsWith("image/")) return;
     setErr(null);
-    onImage(await toScaledDataUrl(file));
+    try {
+      onImage(await toScaledDataUrl(file));
+    } catch (err) {
+      setErr(String(err instanceof Error ? err.message : err));
+    }
   };
 
   return (

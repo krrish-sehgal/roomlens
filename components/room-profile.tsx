@@ -1,5 +1,6 @@
 import { STYLE_LABEL } from "@/lib/types";
 import type { RoomAnalysis } from "@/lib/types";
+import type { SceneScan } from "@/lib/vision-client";
 
 function Chip({ label, value }: { label: string; value: string }) {
   return (
@@ -12,7 +13,17 @@ function Chip({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function RoomProfile({ analysis }: { analysis: RoomAnalysis }) {
+export default function RoomProfile({
+  analysis,
+  scan,
+}: {
+  analysis: RoomAnalysis;
+  scan: SceneScan | null;
+}) {
+  const pct = (v: number | null) =>
+    v === null ? null : `${Math.round(v * 100)}%`;
+  const floor = pct(scan?.floor.floorCoverage ?? null);
+  const wall = pct(scan?.floor.wallCoverage ?? null);
   return (
     <section className="fade-up rounded-3xl border border-line bg-panel p-6">
       <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
@@ -61,6 +72,21 @@ export default function RoomProfile({ analysis }: { analysis: RoomAnalysis }) {
               </span>
             ))}
           </div>
+        </div>
+      )}
+
+      {scan && (
+        <div className="mt-5">
+          <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+            Depth scan
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            Horizon at {Math.round(scan.floor.horizonY * 100)}% of frame ·
+            near field ~{scan.floor.nearMeters.toFixed(1)}m
+            {floor ? ` · floor ${floor}` : ""}
+            {wall ? ` · wall ${wall}` : ""}
+            {scan.floor.segmented ? " · segmented" : ""}
+          </p>
         </div>
       )}
 

@@ -63,6 +63,30 @@ export interface Recommendation {
   placement: OpenSpot;
 }
 
+export interface FloorStats {
+  horizonY: number;
+  nearDisparity: number;
+  nearMeters: number;
+  floorCoverage: number | null;
+  wallCoverage: number | null;
+  segmented: boolean;
+}
+
+export interface Placement {
+  x: number;
+  y: number;
+  flip: boolean;
+}
+
+export interface PlaceResponse {
+  provider: Provider;
+  placement: Placement;
+  reasoning: string;
+  spotHint: string;
+  wallAdjacency: "against-wall" | "free-standing";
+  fallback?: string;
+}
+
 export type Provider = "gemini" | "openai" | "demo";
 
 export interface AnalyzeResponse {
