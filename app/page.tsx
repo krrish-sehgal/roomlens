@@ -170,9 +170,9 @@ export default function Home() {
         <div className="flex items-center gap-3">
           <LensMark />
           <div>
-            <p className="font-display text-lg leading-none">RoomLens</p>
+            <p className="font-display text-lg leading-none">Stanza</p>
             <p className="mt-1 text-[11px] tracking-wide text-muted">
-              furniture that fits your room
+              furniture that fits your room — by Stanza
             </p>
           </div>
         </div>

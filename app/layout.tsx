@@ -15,7 +15,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "RoomLens — see furniture in your space",
+  title: "Stanza — see furniture in your space",
   description:
     "Scan your room with your camera and get furniture recommendations that actually suit your space, style and light.",
 };
