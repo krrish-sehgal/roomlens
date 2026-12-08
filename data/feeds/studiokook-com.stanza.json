@@ -16,17 +16,21 @@
     "dimsEstimated": true,
     "material": "marble",
     "colors": [
-      "#F5F2EC",
       "#6E4F38"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
       "dining"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6598673858728-39453210738856"
+    ]
   },
   {
     "sku": "shopify-9838781726979-50444964954371",
@@ -45,18 +49,25 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#6E4F38",
+      "#F5F2EC"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "industrial",
+      "modern"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
       "living",
-      "studio"
+      "bedroom",
+      "office"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-8733767172355-47903962267907"
+    ]
   },
   {
     "sku": "shopify-6232454594728-50289124933891",
@@ -75,17 +86,25 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#4A382D",
+      "#1E1E1E"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "dark",
     "visualWeight": "medium",
     "fits": [
-      "living"
+      "living",
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-9739513626883-50312911192323"
+    ]
   },
   {
     "sku": "shopify-9739513626883-50312911192323",
@@ -104,17 +123,25 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#6B4A32",
+      "#EAE5DC"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "mid-century",
+      "modern"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "living"
+      "living",
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6232454594728-50289124933891"
+    ]
   },
   {
     "sku": "shopify-6232231575720-37767392067752",
@@ -133,17 +160,25 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC"
+      "#4A3222",
+      "#2B221F"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "modern",
+      "industrial"
+    ],
+    "colorFamily": "dark",
     "visualWeight": "medium",
     "fits": [
       "living",
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6232225153192-37767368179880"
+    ]
   },
   {
     "sku": "shopify-6232225153192-37767368179880",
@@ -162,17 +197,25 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC"
+      "#4E3524",
+      "#D4B48E"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "industrial"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
       "living",
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6232231575720-37767392067752"
+    ]
   },
   {
     "sku": "shopify-6598673858728-39453210738856",
@@ -191,16 +234,24 @@
     "dimsEstimated": true,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC"
+      "#D9BE94",
+      "#422C1D"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "dining"
+      "dining",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-9857014530307-50540756730115"
+    ]
   },
   {
     "sku": "shopify-9072826220803-47154094473475",
@@ -219,17 +270,25 @@
     "dimsEstimated": true,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC"
+      "#3D281E",
+      "#54382B"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "mid-century",
+      "modern"
+    ],
+    "colorFamily": "dark",
     "visualWeight": "medium",
     "fits": [
       "living",
-      "studio"
+      "office",
+      "bedroom"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-8746551673091-45918831739139"
+    ]
   },
   {
     "sku": "shopify-8153231458563-44248550179075",
@@ -248,18 +307,24 @@
     "dimsEstimated": true,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#F5F2EC"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "light",
     "visualWeight": "medium",
     "fits": [
       "living",
-      "studio"
+      "bedroom",
+      "office"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7791569862915-43114718560515"
+    ]
   },
   {
     "sku": "shopify-9055227937027-47092233437443",
@@ -278,17 +343,25 @@
     "dimsEstimated": true,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#4A3728",
+      "#32241B"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "japandi",
+      "modern"
+    ],
+    "colorFamily": "dark",
     "visualWeight": "medium",
     "fits": [
-      "living"
+      "living",
+      "studio",
+      "office"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-8094425612547-44003964190979"
+    ]
   },
   {
     "sku": "shopify-6230428614824-48206840463619",
@@ -310,14 +383,21 @@
       "#6E4F38",
       "#C89B6A"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "mid-century"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "living"
+      "living",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-9227043438851-47737739313411"
+    ]
   },
   {
     "sku": "shopify-8294519308547",
@@ -336,16 +416,24 @@
     "dimsEstimated": true,
     "material": "marble",
     "colors": [
-      "#F5F2EC"
+      "#F5F2EC",
+      "#707070"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "dining"
+      "dining",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6232472256680-37768525119656"
+    ]
   },
   {
     "sku": "shopify-8855685464323-46224022536451",
@@ -364,16 +452,24 @@
     "dimsEstimated": true,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC"
+      "#F5F2EC",
+      "#4A3B32"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "living"
+      "living",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803452457219-43144581382403"
+    ]
   },
   {
     "sku": "shopify-8746551673091-45918831739139",
@@ -392,18 +488,25 @@
     "dimsEstimated": true,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#594639",
+      "#3D2F26"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "mid-century"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
       "living",
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-9072826220803-47154094473475"
+    ]
   },
   {
     "sku": "shopify-6232469536936-37768512372904",
@@ -421,15 +524,25 @@
     },
     "dimsEstimated": true,
     "material": "glass",
-    "colors": [],
-    "styleTags": [],
+    "colors": [
+      "#4a3223",
+      "#d8b180"
+    ],
+    "styleTags": [
+      "modern",
+      "scandinavian"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
+      "living",
       "dining"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6232472256680-37768525119656"
+    ]
   },
   {
     "sku": "shopify-6232472256680-37768525119656",
@@ -448,16 +561,25 @@
     "dimsEstimated": true,
     "material": "glass",
     "colors": [
-      "#F5F2EC"
+      "#D2B48C",
+      "#4A3B32"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "scandinavian"
+    ],
     "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "visualWeight": "heavy",
     "fits": [
-      "dining"
+      "dining",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-8294519308547",
+      "shopify-6232469536936-37768512372904"
+    ]
   },
   {
     "sku": "shopify-6598186959016-39451778220200",
@@ -476,17 +598,24 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#4E3426",
+      "#E6E2DA"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "dark",
     "visualWeight": "medium",
     "fits": [
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6598119850152-39451531346088"
+    ]
   },
   {
     "sku": "shopify-6598119850152-39451531346088",
@@ -505,17 +634,24 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#6E4F38",
+      "#F5F2EC"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6598186959016-39451778220200"
+    ]
   },
   {
     "sku": "shopify-6598119030952-46197110735107",
@@ -535,16 +671,23 @@
     "material": "steel",
     "colors": [
       "#F5F2EC",
-      "#6E4F38"
+      "#DEDAD2"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "light",
     "visualWeight": "medium",
     "fits": [
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7502378205443-48180235174147"
+    ]
   },
   {
     "sku": "shopify-7502378205443-48180235174147",
@@ -563,17 +706,24 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#6E4F38",
+      "#F5F2EC"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "scandinavian"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6598119030952-46197110735107"
+    ]
   },
   {
     "sku": "shopify-7502381482243-42205869441283",
@@ -592,17 +742,24 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#6E4F38",
+      "#F5F2EC"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803562557699-43145089220867"
+    ]
   },
   {
     "sku": "shopify-8733767172355-47903962267907",
@@ -621,18 +778,24 @@
     "dimsEstimated": true,
     "material": "steel",
     "colors": [
-      "#F5F2EC",
-      "#6E4F38"
+      "#6E4F38",
+      "#F5F2EC"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "mid-century",
+      "modern"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
       "living",
-      "studio"
+      "office"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-9838781726979-50444964954371"
+    ]
   },
   {
     "sku": "shopify-8094425612547-44003964190979",
@@ -651,16 +814,24 @@
     "dimsEstimated": true,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC"
+      "#D2B48C",
+      "#5C4033"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "japandi"
+    ],
     "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "visualWeight": "heavy",
     "fits": [
-      "dining"
+      "dining",
+      "studio"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-9055227937027-47092233437443"
+    ]
   },
   {
     "sku": "shopify-9227043438851-47737739313411",
@@ -679,17 +850,23 @@
     "dimsEstimated": true,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC",
       "#6E4F38"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "mid-century",
+      "scandinavian"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "medium",
     "fits": [
-      "living"
+      "living",
+      "studio"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-6230428614824-48206840463619"
+    ]
   },
   {
     "sku": "shopify-7791569862915-43114718560515",
@@ -708,17 +885,23 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#3B2219",
+      "#261610"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "dark",
+    "visualWeight": "heavy",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-8153231458563-44248550179075"
+    ]
   },
   {
     "sku": "shopify-7803452457219-43144581382403",
@@ -737,17 +920,23 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#3B2F2F",
+      "#261C1C"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "dark",
+    "visualWeight": "heavy",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-8855685464323-46224022536451"
+    ]
   },
   {
     "sku": "shopify-7803450523907-43144576663811",
@@ -768,15 +957,20 @@
     "colors": [
       "#F5F2EC"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "light",
     "visualWeight": "medium",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803449245955-43144574599427"
+    ]
   },
   {
     "sku": "shopify-7803449245955-43144574599427",
@@ -797,15 +991,20 @@
     "colors": [
       "#F5F2EC"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "light",
+    "visualWeight": "light",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803450523907-43144576663811"
+    ]
   },
   {
     "sku": "shopify-7803498037507-43144821473539",
@@ -824,17 +1023,22 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#3D2822"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "dark",
     "visualWeight": "medium",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803614953731-43145211576579"
+    ]
   },
   {
     "sku": "shopify-7803497185539-43144818295043",
@@ -855,15 +1059,20 @@
     "colors": [
       "#F5F2EC"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "light",
     "visualWeight": "medium",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803496104195-43144815116547"
+    ]
   },
   {
     "sku": "shopify-7803496104195-43144815116547",
@@ -882,17 +1091,23 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#3E2723",
+      "#261A18"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "dark",
+    "visualWeight": "heavy",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803497185539-43144818295043"
+    ]
   },
   {
     "sku": "shopify-7803493024003-43144803254531",
@@ -913,15 +1128,20 @@
     "colors": [
       "#F5F2EC"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "light",
     "visualWeight": "medium",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803486699779-43144779858179"
+    ]
   },
   {
     "sku": "shopify-7803486699779-43144779858179",
@@ -940,17 +1160,22 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#3E2723"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "dark",
+    "visualWeight": "heavy",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803493024003-43144803254531"
+    ]
   },
   {
     "sku": "shopify-7803485323523-43144778645763",
@@ -969,17 +1194,22 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#36221A"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "dark",
+    "visualWeight": "heavy",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7794246058243-43123791298819"
+    ]
   },
   {
     "sku": "shopify-7007165415592-46182138675459",
@@ -1000,14 +1230,20 @@
     "colors": [
       "#F5F2EC"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "light",
     "visualWeight": "medium",
     "fits": [
       "bedroom"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7007477989544-40840051261608"
+    ]
   },
   {
     "sku": "shopify-7007477989544-40840051261608",
@@ -1026,16 +1262,22 @@
     "dimsEstimated": false,
     "material": "engineered wood",
     "colors": [
-      "#F5F2EC"
+      "#4A2E1B"
     ],
-    "styleTags": [],
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
     "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "visualWeight": "heavy",
     "fits": [
       "bedroom"
     ],
     "stock": true,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7007165415592-46182138675459"
+    ]
   },
   {
     "sku": "shopify-7803614953731-43145211576579",
@@ -1054,16 +1296,23 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#3C2821",
+      "#5A4238"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "dark",
+    "visualWeight": "heavy",
     "fits": [
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803498037507-43144821473539"
+    ]
   },
   {
     "sku": "shopify-7803562557699-43145089220867",
@@ -1084,14 +1333,21 @@
     "colors": [
       "#F5F2EC"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "light",
     "visualWeight": "medium",
     "fits": [
-      "bedroom"
+      "bedroom",
+      "studio"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7502381482243-42205869441283"
+    ]
   },
   {
     "sku": "shopify-7803560460547-43145078866179",
@@ -1110,11 +1366,14 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#3E2723",
+      "#261A18"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
-    "visualWeight": "medium",
+    "styleTags": [
+      "modern"
+    ],
+    "colorFamily": "dark",
+    "visualWeight": "heavy",
     "fits": [
       "bedroom"
     ],
@@ -1138,16 +1397,22 @@
     "dimsEstimated": true,
     "material": "",
     "colors": [
-      "#F5F2EC"
+      "#F5F2EC",
+      "#FFFFFF"
     ],
-    "styleTags": [],
-    "colorFamily": "neutral",
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "light",
     "visualWeight": "medium",
     "fits": [
-      "living",
       "bedroom"
     ],
     "stock": false,
-    "collection": "StudioKook"
+    "collection": "StudioKook",
+    "pairsWith": [
+      "shopify-7803485323523-43144778645763"
+    ]
   }
 ]

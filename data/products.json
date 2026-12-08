@@ -8,15 +8,32 @@
     "url": "#hubo-sofa-3",
     "image": "/products/hubo-sofa-3.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 220, "d": 92, "h": 80 },
+    "dimensions": {
+      "w": 220,
+      "d": 92,
+      "h": 80
+    },
     "material": "Oat bouclé, oak legs",
-    "colors": ["#D9CFC0", "#8A6F52"],
-    "styleTags": ["scandinavian"],
+    "colors": [
+      "#D9CFC0",
+      "#8A6F52"
+    ],
+    "styleTags": [
+      "scandinavian"
+    ],
     "colorFamily": "light",
     "visualWeight": "heavy",
-    "fits": ["living", "studio"],
+    "fits": [
+      "living",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Hugo"
+    "collection": "Hugo",
+    "pairsWith": [
+      "odin-armchair",
+      "drift-rug-sand",
+      "kest-bookshelf"
+    ]
   },
   {
     "sku": "arlo-sofa-2",
@@ -27,15 +44,33 @@
     "url": "#arlo-sofa-2",
     "image": "/products/arlo-sofa-2.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 176, "d": 88, "h": 78 },
+    "dimensions": {
+      "w": 176,
+      "d": 88,
+      "h": 78
+    },
     "material": "Fog-grey woven wool",
-    "colors": ["#B9B3AA", "#6E6A62"],
-    "styleTags": ["minimal"],
+    "colors": [
+      "#B9B3AA",
+      "#6E6A62"
+    ],
+    "styleTags": [
+      "scandinavian",
+      "modern"
+    ],
     "colorFamily": "neutral",
-    "visualWeight": "heavy",
-    "fits": ["living", "studio"],
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio",
+      "office"
+    ],
     "stock": true,
-    "collection": "Arlo"
+    "collection": "Arlo",
+    "pairsWith": [
+      "halo-floor-lamp",
+      "aster-dining-table"
+    ]
   },
   {
     "sku": "mira-sofa-2",
@@ -46,15 +81,33 @@
     "url": "#mira-sofa-2",
     "image": "/products/mira-sofa-2.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 168, "d": 90, "h": 80 },
+    "dimensions": {
+      "w": 168,
+      "d": 90,
+      "h": 80
+    },
     "material": "Terracotta velvet, walnut",
-    "colors": ["#B4593B", "#5C3324"],
-    "styleTags": ["mid-century"],
-    "colorFamily": "accent",
-    "visualWeight": "heavy",
-    "fits": ["living", "studio"],
+    "colors": [
+      "#B4593B",
+      "#5C3324"
+    ],
+    "styleTags": [
+      "mid-century",
+      "modern"
+    ],
+    "colorFamily": "anchor",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio",
+      "office"
+    ],
     "stock": true,
-    "collection": "Mira"
+    "collection": "Mira",
+    "pairsWith": [
+      "milo-side-table",
+      "tulo-ottoman"
+    ]
   },
   {
     "sku": "vesta-sofa-l",
@@ -65,15 +118,32 @@
     "url": "#vesta-sofa-l",
     "image": "/products/vesta-sofa-l.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 285, "d": 180, "h": 76 },
+    "dimensions": {
+      "w": 285,
+      "d": 180,
+      "h": 76
+    },
     "material": "Charcoal performance weave",
-    "colors": ["#3A3F45", "#1E2126"],
-    "styleTags": ["modern"],
+    "colors": [
+      "#3A3F45",
+      "#1E2126"
+    ],
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
     "colorFamily": "dark",
     "visualWeight": "heavy",
-    "fits": ["living"],
+    "fits": [
+      "living",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Vesta"
+    "collection": "Vesta",
+    "pairsWith": [
+      "palla-coffee-round",
+      "sol-floor-lamp"
+    ]
   },
   {
     "sku": "odin-armchair",
@@ -84,15 +154,32 @@
     "url": "#odin-armchair",
     "image": "/products/odin-armchair.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 82, "d": 86, "h": 74 },
+    "dimensions": {
+      "w": 82,
+      "d": 86,
+      "h": 74
+    },
     "material": "Walnut, tight-back linen",
-    "colors": ["#6E4F38", "#3D2C1F"],
-    "styleTags": ["japandi"],
-    "colorFamily": "dark",
+    "colors": [
+      "#6E4F38",
+      "#3D2C1F"
+    ],
+    "styleTags": [
+      "mid-century",
+      "scandinavian"
+    ],
+    "colorFamily": "neutral",
     "visualWeight": "medium",
-    "fits": ["living", "bedroom", "studio"],
+    "fits": [
+      "living",
+      "bedroom",
+      "office"
+    ],
     "stock": true,
-    "collection": "Odin"
+    "collection": "Odin",
+    "pairsWith": [
+      "hubo-sofa-3"
+    ]
   },
   {
     "sku": "wren-armchair",
@@ -103,15 +190,33 @@
     "url": "#wren-armchair",
     "image": "/products/wren-armchair.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 78, "d": 82, "h": 76 },
+    "dimensions": {
+      "w": 78,
+      "d": 82,
+      "h": 76
+    },
     "material": "Woven rattan, cotton cushion",
-    "colors": ["#C89B6A", "#7A5A38"],
-    "styleTags": ["bohemian"],
+    "colors": [
+      "#C89B6A",
+      "#7A5A38"
+    ],
+    "styleTags": [
+      "bohemian",
+      "scandinavian"
+    ],
     "colorFamily": "neutral",
-    "visualWeight": "light",
-    "fits": ["living", "bedroom"],
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Wren"
+    "collection": "Wren",
+    "pairsWith": [
+      "drift-rug-clay",
+      "pino-plant-stand"
+    ]
   },
   {
     "sku": "rune-armchair",
@@ -122,15 +227,33 @@
     "url": "#rune-armchair",
     "image": "/products/rune-armchair.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 80, "d": 84, "h": 78 },
+    "dimensions": {
+      "w": 80,
+      "d": 84,
+      "h": 78
+    },
     "material": "Forest twill, oak frame",
-    "colors": ["#5E6B4F", "#2E3626"],
-    "styleTags": ["mid-century"],
-    "colorFamily": "accent",
+    "colors": [
+      "#5E6B4F",
+      "#2E3626"
+    ],
+    "styleTags": [
+      "scandinavian",
+      "japandi"
+    ],
+    "colorFamily": "neutral",
     "visualWeight": "medium",
-    "fits": ["living", "bedroom"],
+    "fits": [
+      "living",
+      "bedroom",
+      "office"
+    ],
     "stock": true,
-    "collection": "Rune"
+    "collection": "Rune",
+    "pairsWith": [
+      "nord-bed",
+      "kest-bookshelf"
+    ]
   },
   {
     "sku": "kolo-coffee-round",
@@ -141,13 +264,24 @@
     "url": "#kolo-coffee-round",
     "image": "/products/kolo-coffee-round.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 90, "d": 90, "h": 42 },
+    "dimensions": {
+      "w": 90,
+      "d": 90,
+      "h": 42
+    },
     "material": "Solid oak, round top",
-    "colors": ["#B98F5F", "#6E5133"],
-    "styleTags": ["minimal"],
+    "colors": [
+      "#B98F5F",
+      "#6E5133"
+    ],
+    "styleTags": [
+      "minimal"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "light",
-    "fits": ["living"],
+    "fits": [
+      "living"
+    ],
     "stock": true,
     "collection": "Kolo"
   },
@@ -160,15 +294,32 @@
     "url": "#palla-coffee-round",
     "image": "/products/palla-coffee-round.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 85, "d": 85, "h": 40 },
+    "dimensions": {
+      "w": 85,
+      "d": 85,
+      "h": 40
+    },
     "material": "Honed marble, steel base",
-    "colors": ["#E9E6E0", "#9A958B"],
-    "styleTags": ["modern"],
-    "colorFamily": "light",
-    "visualWeight": "light",
-    "fits": ["living"],
+    "colors": [
+      "#E9E6E0",
+      "#9A958B"
+    ],
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Palla"
+    "collection": "Palla",
+    "pairsWith": [
+      "vesta-sofa-l",
+      "vega-tv-unit"
+    ]
   },
   {
     "sku": "slab-coffee-rect",
@@ -179,15 +330,31 @@
     "url": "#slab-coffee-rect",
     "image": "/products/slab-coffee-rect.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 120, "d": 65, "h": 40 },
+    "dimensions": {
+      "w": 120,
+      "d": 65,
+      "h": 40
+    },
     "material": "Blackened steel, smoked oak",
-    "colors": ["#26241F", "#111009"],
-    "styleTags": ["industrial"],
+    "colors": [
+      "#26241F",
+      "#111009"
+    ],
+    "styleTags": [
+      "minimal",
+      "industrial"
+    ],
     "colorFamily": "dark",
     "visualWeight": "medium",
-    "fits": ["living"],
+    "fits": [
+      "living",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Slab"
+    "collection": "Slab",
+    "pairsWith": [
+      "fen-bookshelf"
+    ]
   },
   {
     "sku": "milo-side-table",
@@ -198,15 +365,32 @@
     "url": "#milo-side-table",
     "image": "/products/milo-side-table.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 45, "d": 45, "h": 55 },
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
     "material": "Walnut veneer, pedestal base",
-    "colors": ["#6E4F38", "#3D2C1F"],
-    "styleTags": ["mid-century"],
-    "colorFamily": "dark",
+    "colors": [
+      "#6E4F38",
+      "#3D2C1F"
+    ],
+    "styleTags": [
+      "mid-century",
+      "minimal"
+    ],
+    "colorFamily": "neutral",
     "visualWeight": "light",
-    "fits": ["living", "bedroom"],
+    "fits": [
+      "living",
+      "bedroom",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Milo"
+    "collection": "Milo",
+    "pairsWith": [
+      "mira-sofa-2"
+    ]
   },
   {
     "sku": "halo-floor-lamp",
@@ -217,15 +401,33 @@
     "url": "#halo-floor-lamp",
     "image": "/products/halo-floor-lamp.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 40, "d": 40, "h": 158 },
+    "dimensions": {
+      "w": 40,
+      "d": 40,
+      "h": 158
+    },
     "material": "Brushed brass, linen shade",
-    "colors": ["#C9A86A", "#F5E6C8"],
-    "styleTags": ["minimal"],
-    "colorFamily": "light",
+    "colors": [
+      "#C9A86A",
+      "#F5E6C8"
+    ],
+    "styleTags": [
+      "modern",
+      "minimal"
+    ],
+    "colorFamily": "neutral",
     "visualWeight": "light",
-    "fits": ["living", "bedroom", "studio"],
+    "fits": [
+      "living",
+      "bedroom",
+      "office"
+    ],
     "stock": true,
-    "collection": "Halo"
+    "collection": "Halo",
+    "pairsWith": [
+      "arlo-sofa-2",
+      "lune-bed"
+    ]
   },
   {
     "sku": "sol-floor-lamp",
@@ -236,15 +438,32 @@
     "url": "#sol-floor-lamp",
     "image": "/products/sol-floor-lamp.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 110, "d": 36, "h": 190 },
+    "dimensions": {
+      "w": 110,
+      "d": 36,
+      "h": 190
+    },
     "material": "Matte black steel arc",
-    "colors": ["#26241F", "#F5E6C8"],
-    "styleTags": ["modern"],
+    "colors": [
+      "#26241F",
+      "#F5E6C8"
+    ],
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
     "colorFamily": "dark",
-    "visualWeight": "light",
-    "fits": ["living", "studio"],
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "office",
+      "bedroom"
+    ],
     "stock": true,
-    "collection": "Sol"
+    "collection": "Sol",
+    "pairsWith": [
+      "vesta-sofa-l"
+    ]
   },
   {
     "sku": "drift-rug-sand",
@@ -255,15 +474,31 @@
     "url": "#drift-rug-sand",
     "image": "/products/drift-rug-sand.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 240, "d": 170, "h": 2 },
+    "dimensions": {
+      "w": 240,
+      "d": 170,
+      "h": 2
+    },
     "material": "Hand-loomed wool",
-    "colors": ["#D8C7A8", "#C6B28D"],
-    "styleTags": ["scandinavian"],
+    "colors": [
+      "#D8C7A8",
+      "#C6B28D"
+    ],
+    "styleTags": [
+      "scandinavian"
+    ],
     "colorFamily": "light",
     "visualWeight": "medium",
-    "fits": ["living", "bedroom", "dining"],
+    "fits": [
+      "living",
+      "bedroom",
+      "dining"
+    ],
     "stock": true,
-    "collection": "Drift"
+    "collection": "Drift",
+    "pairsWith": [
+      "hubo-sofa-3"
+    ]
   },
   {
     "sku": "drift-rug-clay",
@@ -274,15 +509,30 @@
     "url": "#drift-rug-clay",
     "image": "/products/drift-rug-clay.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 240, "d": 170, "h": 2 },
+    "dimensions": {
+      "w": 240,
+      "d": 170,
+      "h": 2
+    },
     "material": "Hand-loomed wool",
-    "colors": ["#A65B41", "#8F4A32"],
-    "styleTags": ["bohemian"],
+    "colors": [
+      "#A65B41",
+      "#8F4A32"
+    ],
+    "styleTags": [
+      "bohemian"
+    ],
     "colorFamily": "accent",
     "visualWeight": "medium",
-    "fits": ["living", "dining"],
+    "fits": [
+      "living",
+      "dining"
+    ],
     "stock": true,
-    "collection": "Drift"
+    "collection": "Drift",
+    "pairsWith": [
+      "wren-armchair"
+    ]
   },
   {
     "sku": "fen-bookshelf",
@@ -293,15 +543,32 @@
     "url": "#fen-bookshelf",
     "image": "/products/fen-bookshelf.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 110, "d": 38, "h": 180 },
+    "dimensions": {
+      "w": 110,
+      "d": 38,
+      "h": 180
+    },
     "material": "Oak planks, steel frame",
-    "colors": ["#B98F5F", "#26241F"],
-    "styleTags": ["industrial"],
+    "colors": [
+      "#B98F5F",
+      "#26241F"
+    ],
+    "styleTags": [
+      "industrial",
+      "modern"
+    ],
     "colorFamily": "neutral",
-    "visualWeight": "heavy",
-    "fits": ["living", "studio"],
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "office",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Fen"
+    "collection": "Fen",
+    "pairsWith": [
+      "slab-coffee-rect"
+    ]
   },
   {
     "sku": "kest-bookshelf",
@@ -312,15 +579,34 @@
     "url": "#kest-bookshelf",
     "image": "/products/kest-bookshelf.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 90, "d": 34, "h": 172 },
+    "dimensions": {
+      "w": 90,
+      "d": 34,
+      "h": 172
+    },
     "material": "Light ash, open frame",
-    "colors": ["#D3C3A3", "#7A6A48"],
-    "styleTags": ["japandi"],
-    "colorFamily": "light",
-    "visualWeight": "medium",
-    "fits": ["living", "bedroom"],
+    "colors": [
+      "#D3C3A3",
+      "#7A6A48"
+    ],
+    "styleTags": [
+      "scandinavian",
+      "minimal"
+    ],
+    "colorFamily": "neutral",
+    "visualWeight": "light",
+    "fits": [
+      "living",
+      "bedroom",
+      "office"
+    ],
     "stock": true,
-    "collection": "Kest"
+    "collection": "Kest",
+    "pairsWith": [
+      "hubo-sofa-3",
+      "rune-armchair",
+      "nord-bed"
+    ]
   },
   {
     "sku": "nord-bed",
@@ -331,15 +617,30 @@
     "url": "#nord-bed",
     "image": "/products/nord-bed.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 168, "d": 214, "h": 92 },
+    "dimensions": {
+      "w": 168,
+      "d": 214,
+      "h": 92
+    },
     "material": "White-oak platform, low headboard",
-    "colors": ["#C4A97D", "#8A6F52"],
-    "styleTags": ["japandi"],
+    "colors": [
+      "#C4A97D",
+      "#8A6F52"
+    ],
+    "styleTags": [
+      "japandi"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "heavy",
-    "fits": ["bedroom"],
+    "fits": [
+      "bedroom"
+    ],
     "stock": true,
-    "collection": "Nord"
+    "collection": "Nord",
+    "pairsWith": [
+      "rune-armchair",
+      "kest-bookshelf"
+    ]
   },
   {
     "sku": "lune-bed",
@@ -350,15 +651,29 @@
     "url": "#lune-bed",
     "image": "/products/lune-bed.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 172, "d": 218, "h": 108 },
+    "dimensions": {
+      "w": 172,
+      "d": 218,
+      "h": 108
+    },
     "material": "Linen headboard, oak slats",
-    "colors": ["#CDC3B4", "#7A6A48"],
-    "styleTags": ["minimal"],
+    "colors": [
+      "#CDC3B4",
+      "#7A6A48"
+    ],
+    "styleTags": [
+      "minimal"
+    ],
     "colorFamily": "light",
     "visualWeight": "heavy",
-    "fits": ["bedroom"],
+    "fits": [
+      "bedroom"
+    ],
     "stock": true,
-    "collection": "Lune"
+    "collection": "Lune",
+    "pairsWith": [
+      "halo-floor-lamp"
+    ]
   },
   {
     "sku": "luma-dining-chair",
@@ -369,15 +684,31 @@
     "url": "#luma-dining-chair",
     "image": "/products/luma-dining-chair.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 48, "d": 52, "h": 82 },
+    "dimensions": {
+      "w": 48,
+      "d": 52,
+      "h": 82
+    },
     "material": "Ivory shell, bentwood legs",
-    "colors": ["#E8E0D2", "#8A6F52"],
-    "styleTags": ["scandinavian"],
-    "colorFamily": "light",
+    "colors": [
+      "#E8E0D2",
+      "#8A6F52"
+    ],
+    "styleTags": [
+      "scandinavian",
+      "minimal"
+    ],
+    "colorFamily": "neutral",
     "visualWeight": "light",
-    "fits": ["dining", "living"],
+    "fits": [
+      "dining",
+      "office"
+    ],
     "stock": true,
-    "collection": "Luma"
+    "collection": "Luma",
+    "pairsWith": [
+      "aster-dining-table"
+    ]
   },
   {
     "sku": "aster-dining-table",
@@ -388,15 +719,31 @@
     "url": "#aster-dining-table",
     "image": "/products/aster-dining-table.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 200, "d": 95, "h": 75 },
+    "dimensions": {
+      "w": 200,
+      "d": 95,
+      "h": 75
+    },
     "material": "Black-stained oak, seats six",
-    "colors": ["#3A3F45", "#1E2126"],
-    "styleTags": ["modern"],
+    "colors": [
+      "#3A3F45",
+      "#1E2126"
+    ],
+    "styleTags": [
+      "minimal",
+      "modern"
+    ],
     "colorFamily": "dark",
-    "visualWeight": "heavy",
-    "fits": ["dining", "living"],
+    "visualWeight": "medium",
+    "fits": [
+      "dining"
+    ],
     "stock": true,
-    "collection": "Aster"
+    "collection": "Aster",
+    "pairsWith": [
+      "arlo-sofa-2",
+      "luma-dining-chair"
+    ]
   },
   {
     "sku": "vega-tv-unit",
@@ -407,15 +754,29 @@
     "url": "#vega-tv-unit",
     "image": "/products/vega-tv-unit.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 180, "d": 42, "h": 46 },
+    "dimensions": {
+      "w": 180,
+      "d": 42,
+      "h": 46
+    },
     "material": "Walnut veneer, push-open storage",
-    "colors": ["#6B4C33", "#3D2C1F"],
-    "styleTags": ["modern"],
+    "colors": [
+      "#6B4C33",
+      "#3D2C1F"
+    ],
+    "styleTags": [
+      "modern"
+    ],
     "colorFamily": "dark",
     "visualWeight": "medium",
-    "fits": ["living"],
+    "fits": [
+      "living"
+    ],
     "stock": true,
-    "collection": "Vega"
+    "collection": "Vega",
+    "pairsWith": [
+      "palla-coffee-round"
+    ]
   },
   {
     "sku": "pino-plant-stand",
@@ -426,15 +787,32 @@
     "url": "#pino-plant-stand",
     "image": "/products/pino-plant-stand.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 42, "d": 42, "h": 76 },
+    "dimensions": {
+      "w": 42,
+      "d": 42,
+      "h": 76
+    },
     "material": "Rattan planter, metal stand",
-    "colors": ["#C89B6A", "#5E6B4F"],
-    "styleTags": ["scandinavian"],
+    "colors": [
+      "#C89B6A",
+      "#5E6B4F"
+    ],
+    "styleTags": [
+      "bohemian",
+      "japandi"
+    ],
     "colorFamily": "neutral",
     "visualWeight": "light",
-    "fits": ["living", "bedroom", "studio"],
+    "fits": [
+      "living",
+      "bedroom",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Pino"
+    "collection": "Pino",
+    "pairsWith": [
+      "wren-armchair"
+    ]
   },
   {
     "sku": "tulo-ottoman",
@@ -445,14 +823,31 @@
     "url": "#tulo-ottoman",
     "image": "/products/tulo-ottoman.svg",
     "aspect": 1.3333,
-    "dimensions": { "w": 70, "d": 56, "h": 42 },
+    "dimensions": {
+      "w": 70,
+      "d": 56,
+      "h": 42
+    },
     "material": "Mustard bouclé, tapered legs",
-    "colors": ["#C99A3F", "#6E5320"],
-    "styleTags": ["bohemian"],
+    "colors": [
+      "#C99A3F",
+      "#6E5320"
+    ],
+    "styleTags": [
+      "mid-century",
+      "scandinavian"
+    ],
     "colorFamily": "accent",
     "visualWeight": "light",
-    "fits": ["living", "bedroom"],
+    "fits": [
+      "living",
+      "bedroom",
+      "studio"
+    ],
     "stock": true,
-    "collection": "Tulo"
+    "collection": "Tulo",
+    "pairsWith": [
+      "mira-sofa-2"
+    ]
   }
 ]

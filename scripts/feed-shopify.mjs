@@ -3,7 +3,7 @@
 import { writeFileSync } from "node:fs";
 import {
   mapCategory, mapMaterial, colorsFromText, parseDimensions,
-  saneDimensions, estimateDimensions, makeStanzaProduct, fetchJson,
+  saneDimensions, makeStanzaProduct, fetchJson,
 } from "./feed-common.mjs";
 
 const args = process.argv.slice(2);
