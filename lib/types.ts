@@ -22,19 +22,31 @@ export type Category =
   | "plant-stand"
   | "ottoman";
 
-export interface Product {
-  id: string;
+export type ColorFamily = "anchor" | "accent" | "neutral" | "dark" | "light";
+export type VisualWeight = "light" | "medium" | "heavy";
+
+export interface StanzaProduct {
+  sku: string;
   name: string;
   category: Category;
-  style: Style;
-  colors: string[];
-  material: string;
   price: number;
+  currency: "INR" | "USD";
+  url: string;
+  image: string;
+  aspect: number;
   dimensions: { w: number; d: number; h: number }; // cm
-  fits: string[]; // room types: living, bedroom, dining, studio
-  image: string; // /products/<id>.svg
-  aspect: number; // image width / height, for canvas placement
+  material: string;
+  colors: string[];
+  styleTags: string[];
+  colorFamily: ColorFamily;
+  visualWeight: VisualWeight;
+  fits: string[];
+  stock: boolean;
+  collection?: string;
+  pairsWith?: string[];
 }
+
+export type Product = StanzaProduct;
 
 export interface OpenSpot {
   x: number; // center X, 0-1 of image width

@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   if (
     typeof image !== "string" ||
     !image.startsWith("data:image/") ||
-    !product?.id ||
+    !product?.sku ||
     typeof product.category !== "string" ||
     typeof product.material !== "string" ||
     typeof product.dimensions?.w !== "number" ||

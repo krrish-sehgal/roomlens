@@ -101,6 +101,10 @@ export function rankProducts(
   analysis: RoomAnalysis,
   limit = 4,
 ): Recommendation[] {
+  const rgbs = analysis.palette.map(hexToRgb);
+  const avgL =
+    rgbs.reduce((s, [r, g, b]) => s + (r + g + b) / 3, 0) / (rgbs.length || 1);
+
   const scored = PRODUCTS.map((product) => {
     const spot = analysis.openSpots.find((s) => s.forCategory === product.category);
     let score = 0;
@@ -108,9 +112,14 @@ export function rankProducts(
     if (spot) score += 42;
     else if (analysis.openSpots.length === 0) score += 8;
 
-    const styleExact = product.style === analysis.style;
+    const styleExact = product.styleTags.includes(analysis.style);
+    const styleRelated =
+      !styleExact &&
+      product.styleTags.some((t) =>
+        STYLE_RELATIONS[analysis.style]?.includes(t as Style),
+      );
     if (styleExact) score += 24;
-    else if (STYLE_RELATIONS[analysis.style]?.includes(product.style)) score += 14;
+    else if (styleRelated) score += 14;
     else score += 4;
 
     const harmony = paletteHarmony(product, analysis.palette);
@@ -122,8 +131,23 @@ export function rankProducts(
     if (lowLight && product.category === "floor-lamp") score += 6;
     if (!lowLight && product.category === "floor-lamp") score -= 3;
 
+    if (product.colorFamily === "neutral") score += 5;
+    else if (product.colorFamily === "dark" && avgL < 80) score += 4;
+    else if (product.colorFamily === "light" && avgL > 150) score += 4;
+    else if (product.colorFamily === "accent") score += 3;
+
+    if (spot) {
+      if (spot.w >= 0.32) {
+        if (product.visualWeight === "heavy") score += 4;
+        else if (product.visualWeight === "medium") score += 2;
+      } else {
+        if (product.visualWeight === "light") score += 3;
+        else if (product.visualWeight === "medium") score += 1;
+      }
+    }
+
     score = Math.max(12, Math.min(98, Math.round(score)));
-    return { product, score, harmony, styleExact, spot };
+    return { product, score, harmony, styleExact, styleRelated, spot };
   });
 
   // Prefer distinct categories so a spread of ideas shows up.

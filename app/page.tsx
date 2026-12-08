@@ -284,10 +284,10 @@ export default function Home() {
               )}
               {recs.map((rec) => (
                 <RecommendationCard
-                  key={rec.product.id}
+                  key={rec.product.sku}
                   rec={rec}
                   onPlace={() => void placeInRoom(rec)}
-                  busy={render.loading && selected?.product.id === rec.product.id}
+                  busy={render.loading && selected?.product.sku === rec.product.sku}
                 />
               ))}
             </div>
@@ -298,7 +298,7 @@ export default function Home() {
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
           <RoomPreview
-            key={selected.product.id}
+            key={selected.product.sku}
             imageDataUrl={image!}
             product={selected.product}
             placement={placement}

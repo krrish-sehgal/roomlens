@@ -298,7 +298,7 @@ ${JSON.stringify({
   wallCoverage: stats.wallCoverage,
 })}
 
-Product to place: ${product.name} (${product.category.replace("-", " ")}), real footprint ${product.dimensions.w} x ${product.dimensions.d} cm, height ${product.dimensions.h} cm, style ${product.style}.
+Product to place: ${product.name} (${product.category.replace("-", " ")}), real footprint ${product.dimensions.w} x ${product.dimensions.d} cm, height ${product.dimensions.h} cm, style ${product.styleTags[0]}.
 
 Placement rules:
 1. (x, y) is the base point where the product's feet touch the floor. y must be strictly BELOW the horizon (y > horizonY + 0.05) and at most 0.96.

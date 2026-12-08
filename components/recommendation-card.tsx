@@ -25,10 +25,16 @@ export default function RecommendationCard({
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
             <h3 className="truncate font-display text-lg">{product.name}</h3>
-            <p className="shrink-0 font-medium text-accent">${product.price}</p>
+            <p className="shrink-0 font-medium text-accent">
+              {product.currency === "INR" ? "₹" : "$"}
+              {product.price.toLocaleString("en-IN")}
+            </p>
           </div>
           <p className="mt-0.5 text-xs text-muted">
-            {STYLE_LABEL[product.style]} · {product.material} ·{" "}
+            {product.styleTags
+              .map((t) => STYLE_LABEL[t as keyof typeof STYLE_LABEL] ?? t)
+              .join(" · ")}{" "}
+            · {product.material} ·{" "}
             {product.dimensions.w}×{product.dimensions.d}×{product.dimensions.h} cm
           </p>
 
