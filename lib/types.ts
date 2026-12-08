@@ -35,6 +35,7 @@ export interface StanzaProduct {
   image: string;
   aspect: number;
   dimensions: { w: number; d: number; h: number }; // cm
+  dimsEstimated?: boolean; // true when adapter guessed from category defaults
   material: string;
   colors: string[];
   styleTags: string[];

@@ -108,7 +108,6 @@ export default function RoomPreview({
     if (!metrics) return;
     const { meters, widthPx } = metrics;
     setPlacedMeters(meters);
-    const hPx = (widthPx / product.aspect) * 0.62;
     const cx = placement.x * W;
     const baseY = placement.y * H;
     const w01 = widthPx / W;
@@ -116,7 +115,13 @@ export default function RoomPreview({
     if (!productImgRef.current) {
       productImgRef.current = await loadImage(product.image);
     }
-
+    const p = productImgRef.current;
+    const isDemoSvg = product.image.endsWith(".svg");
+    const imgAspect =
+      p.naturalWidth > 0 && p.naturalHeight > 0
+        ? p.naturalWidth / p.naturalHeight
+        : product.aspect;
+    const hPx = isDemoSvg ? (widthPx / imgAspect) * 0.62 : widthPx / imgAspect;
     const off = document.createElement("canvas");
     off.width = Math.max(2, Math.round(widthPx));
     off.height = Math.max(2, Math.round(hPx));

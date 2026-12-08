@@ -1,0 +1,855 @@
+[
+  {
+    "sku": "shopify-10418623742114-50957795164322",
+    "name": "The Floyd Bed In Color (Original / Full/Queen + Headboard / Sky Blue/Black)",
+    "category": "bed",
+    "price": 1422,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-floyd-bed-in-color",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/QueenHB_Sky_Blue_Black_OG.png?v=1794947679",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F",
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-10322810011810-50558433427618",
+    "name": "The Floyd Bed - Original (w/ Mattress) (Full/Queen + Headboard / Walnut / Black)",
+    "category": "bed",
+    "price": 2100,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-floyd-bed-w-mattress-original",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Queen_HB_Walnut_Black_OG.png?v=1748024389",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#26241F",
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-9286983614626-47466936205474",
+    "name": "The Floyd Bed — Upholstered, Lift Off (Queen + Headboard / Sandstone / Black)",
+    "category": "bed",
+    "price": 3445,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-floyd-bed-lift-off-upholstered",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Lift_Off_Queen_HB_Black_Crypton_Sandstone_Upholstered.png?v=1787023028",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F",
+      "#A03A2E"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "LTP"
+  },
+  {
+    "sku": "shopify-9286863519906-47466592043170",
+    "name": "The Floyd Bed — Upholstered, Original (Queen + Headboard / Sandstone / Black)",
+    "category": "bed",
+    "price": 2945,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-floyd-bed-original-upholstered",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/OG_Queen_Birch_Black_Crypton_Sandstone_Upholstered.png?v=1787021744",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F",
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "LTP"
+  },
+  {
+    "sku": "shopify-10323074941090-50559000576162",
+    "name": "The Floyd Bed – Lift Off (w/ Mattress) (Full/Queen + Headboard / Walnut / Black)",
+    "category": "bed",
+    "price": 2600,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-floyd-bed-w-mattress-lift-off",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Queen_HB_Walnut_Black_LiftOff_TP.png?v=1763060491",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-5916506980514-36999671644322",
+    "name": "The Media Console (Black / Ash)",
+    "category": "tv-unit",
+    "price": 875,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-media-console",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Floyd_Media_Console_AllShelves_Default_Black-Ash_Post.png?v=1670820957",
+    "aspect": 1,
+    "dimensions": {
+      "w": 150,
+      "d": 40,
+      "h": 50
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F",
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-9336860377250-47676120957090",
+    "name": "Bed Frame Expansion Kit - Cherry (Cherry / White)",
+    "category": "bed",
+    "price": 425,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/shed-sale-bed-frame-expansion-kit-copy",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/BedFrameExpansionKit_LaminateCherry_BlackHardware_d8844e40-c977-48e9-8dda-1e5a955eb5a1.png?v=1679452761",
+    "aspect": 1,
+    "dimensions": {
+      "w": 160,
+      "d": 200,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F",
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-9293634994338-47496325365922",
+    "name": "The Upholstered Bed Frame — Add On (Queen/Headboard Upholstery / Sandstone)",
+    "category": "bed",
+    "price": 1195,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-upholstered-bed-frame-add-on",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/OG_Queen_Birch_Black_Crypton_Sandstone_Upholstered.png?v=1787021744",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#A03A2E"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "LTP"
+  },
+  {
+    "sku": "shopify-9305690144930-47545685246114",
+    "name": "The Upholstered Headboard — Add On (Queen / Sandstone)",
+    "category": "bed",
+    "price": 495,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-upholstered-headboard-add-on",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Queen_Upholstered_Headboard_Sandstone.png?v=1787242115",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#A03A2E"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "LTP"
+  },
+  {
+    "sku": "shopify-9294902788258-47501728284834",
+    "name": "Upholstered Bed Frame Swatches (Sandstone)",
+    "category": "bed",
+    "price": 0,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/upholstered-bed-frame-swatches",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Crypton_Sandstone_Swatch.jpg?v=1786046565",
+    "aspect": 1,
+    "dimensions": {
+      "w": 160,
+      "d": 200,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "fabric",
+    "colors": [
+      "#A03A2E"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Parcel"
+  },
+  {
+    "sku": "shopify-8922323910818-46619336736930",
+    "name": "The Floyd Bed in Oak (Full/Queen / American Oak / Black)",
+    "category": "bed",
+    "price": 1800,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-floyd-bed-in-oak",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Queen_HB_Oak_Black_OG.png?v=1748024389",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#26241F",
+      "#B98F5F"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-9246282842274-47321613729954",
+    "name": "Two-Piece Form Sectional - In Stock (Right End & Left End / Pebble)",
+    "category": "sofa",
+    "price": 2880,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/two-piece-form-sectional-warehouse-final",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Tonus_TerraCotta_Config15_Qtr0001.png?v=1670019793",
+    "aspect": 1,
+    "dimensions": {
+      "w": 200,
+      "d": 90,
+      "h": 80
+    },
+    "dimsEstimated": true,
+    "material": "fabric",
+    "colors": [],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-9240389320866-47295850545314",
+    "name": "The Gere Easy Chair - Chalk & Granite (Chalk)",
+    "category": "armchair",
+    "price": 1490,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-gere-easy-chair-chalk-granite",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/5_302e7090-4fe1-4cca-95c7-5dc238ab264e.png?v=1701097733",
+    "aspect": 1,
+    "dimensions": {
+      "w": 85,
+      "d": 85,
+      "h": 75
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-9239562846370-47293115662498",
+    "name": "Percale Pillow Case Set - King (King / Pink)",
+    "category": "bed",
+    "price": 80,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/percale-pillow-case-set-king",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Percale_Pillows_Pink.png?v=1674162952",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC",
+      "#D8C7A8"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9239541842082",
+    "name": "Percale Fitted Sheet - King/White",
+    "category": "bed",
+    "price": 105,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/percale-fitted-sheet-copy",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Percale_Sheets_White.png?v=1675256128",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9239539712162",
+    "name": "Percale Fitted Sheet - Full White",
+    "category": "bed",
+    "price": 90,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/percale-fitted-sheet-full-queen-white",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Percale_Sheets_White.png?v=1675256128",
+    "aspect": 1,
+    "dimensions": {
+      "w": 160,
+      "d": 200,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9239537909922",
+    "name": "Percale Flat Sheet - King",
+    "category": "bed",
+    "price": 105,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/percale-flat-sheet-king",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Percale_Sheets_Sand_9ce04a32-f915-4135-bbb6-b616b1b07d4e.png?v=1675256133",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9239532798114-47293056549026",
+    "name": "Percale Flat Sheet - Full/Queen (Full/Queen / Sand)",
+    "category": "bed",
+    "price": 95,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/percale-flat-sheet-full-queen",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Percale_Sheets_Sand_9ce04a32-f915-4135-bbb6-b616b1b07d4e.png?v=1675256133",
+    "aspect": 1,
+    "dimensions": {
+      "w": 152,
+      "d": 192,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC",
+      "#D8C7A8"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9239521394850-47293042426018",
+    "name": "Linen Pillow Case Set - King (King / Mustard)",
+    "category": "bed",
+    "price": 95,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/linen-pillow-case-set-king",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Linen_Pillows_Yellow.png?v=1678215098",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "fabric",
+    "colors": [
+      "#F5F2EC",
+      "#4A6FA5"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9239518806178",
+    "name": "Linen Pillow Case Set - Standard",
+    "category": "bed",
+    "price": 85,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/linen-pillow-case-set-standard",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Linen_Pillows_White.png?v=1678809433",
+    "aspect": 1,
+    "dimensions": {
+      "w": 160,
+      "d": 200,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "fabric",
+    "colors": [
+      "#F5F2EC",
+      "#C89B6A"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9239451730082-47292866822306",
+    "name": "Linen Fitted Sheet - King (King / White)",
+    "category": "bed",
+    "price": 170,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/linen-fitted-sheet-king",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Linen_Sheets_White.png?v=1678214777",
+    "aspect": 1,
+    "dimensions": {
+      "w": 183,
+      "d": 223,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "fabric",
+    "colors": [
+      "#F5F2EC",
+      "#C99A3F"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9239447896226",
+    "name": "Linen Fitted Sheet - Queen",
+    "category": "bed",
+    "price": 160,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/linen-fitted-sheet-queen",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Linen_Sheets_White.png?v=1678214777",
+    "aspect": 1,
+    "dimensions": {
+      "w": 152,
+      "d": 192,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "fabric",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-9077008498850-47042246541474",
+    "name": "The Pop Bedside Table (Black / No Light / No Charger)",
+    "category": "side-table",
+    "price": 245,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-pop-bedside-table",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Pop_BST_Black.png?v=1777066357",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F",
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-8936217018530-46664495169698",
+    "name": "The Block (Glacial)",
+    "category": "side-table",
+    "price": 365,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-block",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/The_Block_Glacial_horizontal.png?v=1774538986",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-8917665677474-46602325229730",
+    "name": "Sofa 1.0 Three Seater Upgrade (Sail)",
+    "category": "sofa",
+    "price": 950,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/sofa-1-0-owner-upgrades",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Crypton_Family_Sail_Sofa_1c233de0-e6ae-4f8d-b429-0d46e673af01.png?v=1723138545",
+    "aspect": 1,
+    "dimensions": {
+      "w": 200,
+      "d": 90,
+      "h": 80
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio"
+    ],
+    "stock": true,
+    "collection": "KUKA"
+  },
+  {
+    "sku": "shopify-8915805733026-46596126343330",
+    "name": "The Lift Off Bench (Birch / Black)",
+    "category": "side-table",
+    "price": 700,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/the-lift-off-bench",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Birch_Black_LiftOffCoffeeTable_Single.png?v=1755780322",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#26241F"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-8911024750754-46585484705954",
+    "name": "Lift Off Coffee Table - Expansion Kit (Birch / Almond)",
+    "category": "coffee-table",
+    "price": 500,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/lift-off-coffee-table-expansion-kit",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Almond_Birch_LiftKitExpansion.png?v=1768253073",
+    "aspect": 1,
+    "dimensions": {
+      "w": 110,
+      "d": 60,
+      "h": 45
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-8900339368098",
+    "name": "Peak Rug - Navy/Cream",
+    "category": "rug",
+    "price": 595,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/peak-rug-blue-white",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/products/Peak_Rug_Black_White.png?v=1676296562",
+    "aspect": 1,
+    "dimensions": {
+      "w": 160,
+      "d": 230,
+      "h": 2
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#EDE6DC",
+      "#2B3A55"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom",
+      "dining"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  },
+  {
+    "sku": "shopify-7624153039010-42506693935266",
+    "name": "Serviceability - Sofa (Sofa Leg Kit)",
+    "category": "sofa",
+    "price": 175,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/serviceability-sofa",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Sofa_2.0_Product_Selector_2.jpg?v=1769096334",
+    "aspect": 1,
+    "dimensions": {
+      "w": 200,
+      "d": 90,
+      "h": 80
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio"
+    ],
+    "stock": true,
+    "collection": "RIZE-Fedex"
+  },
+  {
+    "sku": "shopify-8892210249890-46478460289186",
+    "name": "Bed Frame Expansion Kit - Lift Kit (Birch / Almond)",
+    "category": "bed",
+    "price": 575,
+    "currency": "USD",
+    "url": "https://floydhome.com/products/bed-frame-expansion-kit-lift-kit",
+    "image": "https://cdn.shopify.com/s/files/1/0462/1706/8706/files/Stainless_Walnut_LiftKitExpansion.png?v=1768253073",
+    "aspect": 1,
+    "dimensions": {
+      "w": 160,
+      "d": 200,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#26241F"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "RIZE"
+  }
+]

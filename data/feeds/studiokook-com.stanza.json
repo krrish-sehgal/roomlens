@@ -1,0 +1,1153 @@
+[
+  {
+    "sku": "shopify-9857014530307-50540756730115",
+    "name": "Diva 6 Seater Folding Dining Table (Without Chairs) (Junglewood)",
+    "category": "dining-table",
+    "price": 10450,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/diva-folding-dining-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/studio-kook-diva-01-junglewood-01-lifestyle.jpg?v=1796301142",
+    "aspect": 1,
+    "dimensions": {
+      "w": 204,
+      "d": 85,
+      "h": 75
+    },
+    "dimsEstimated": true,
+    "material": "marble",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "dining"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-9838781726979-50444964954371",
+    "name": "Vector Corner Bookshelf (Junglewood)",
+    "category": "bookshelf",
+    "price": 10750,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/vector-corner-bookshelf",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/06_e3e57977-ea79-4a31-92e6-d807f66916e9.png?v=1795805899",
+    "aspect": 1,
+    "dimensions": {
+      "w": 90,
+      "d": 35,
+      "h": 180
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6232454594728-50289124933891",
+    "name": "Symphony Global TV Unit (Junglewood / Without Handle)",
+    "category": "tv-unit",
+    "price": 7252,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/symphony-global-tv-unit",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/26_1d77c6a8-cbc6-4463-b41d-334333d2109c.png?v=1782542499",
+    "aspect": 1,
+    "dimensions": {
+      "w": 150,
+      "d": 40,
+      "h": 50
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-9739513626883-50312911192323",
+    "name": "Saga TV Unit (Junglewood with Leather-Finish Doors)",
+    "category": "tv-unit",
+    "price": 9450,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/saga-tv-unit",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/Lifestyle.png?v=1794913721",
+    "aspect": 1,
+    "dimensions": {
+      "w": 150,
+      "d": 40,
+      "h": 50
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6232231575720-37767392067752",
+    "name": "Sez Sofamate Left Side & End Table (Junglewood)",
+    "category": "side-table",
+    "price": 4490,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/sez-sofamate-left-side-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/6_1_2565e433-e4f6-4a2d-84d0-22d56fe9231e.png?v=1791018443",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6232225153192-37767368179880",
+    "name": "Sez Sofamate Right Side & End Table (Junglewood)",
+    "category": "side-table",
+    "price": 4490,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/sez-sofmate-side-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/6_0316a88d-ca96-4b4c-b558-4f5750243150.png?v=1791018282",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6598673858728-39453210738856",
+    "name": "Abba 6 Seater Folding Dining Table (Without Chairs) (Junglewood / Curved Membrane Top)",
+    "category": "dining-table",
+    "price": 18990,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/abba-folding-dining-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/JW.png?v=1778073586",
+    "aspect": 1,
+    "dimensions": {
+      "w": 204,
+      "d": 85,
+      "h": 75
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "dining"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-9072826220803-47154094473475",
+    "name": "Lily Bookshelf (Junglewood)",
+    "category": "bookshelf",
+    "price": 3650,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/lily-bookshelf",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/5_f35068ed-50d3-4d53-87a2-1a49330317a2.png?v=1782463320",
+    "aspect": 1,
+    "dimensions": {
+      "w": 90,
+      "d": 35,
+      "h": 180
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-8153231458563-44248550179075",
+    "name": "Libro Bookshelf (Moonshine White)",
+    "category": "bookshelf",
+    "price": 8678,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/libro-bookcase",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/15_24e79f89-3072-4bc4-807b-1b447db93380.png?v=1781951261",
+    "aspect": 1,
+    "dimensions": {
+      "w": 90,
+      "d": 35,
+      "h": 180
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-9055227937027-47092233437443",
+    "name": "Casa Coffee Table (Junglewood)",
+    "category": "coffee-table",
+    "price": 5674,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/casa-coffee-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/5_2d41c466-4d8e-48eb-bde4-2cb49c73c3c9.png?v=1781256826",
+    "aspect": 1,
+    "dimensions": {
+      "w": 110,
+      "d": 60,
+      "h": 45
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6230428614824-48206840463619",
+    "name": "Tango Folding Coffee Table (Amber Walnut)",
+    "category": "coffee-table",
+    "price": 9450,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/tango-folding-coffee-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/211_41841fbd-0988-4c2a-9eba-742ecb7dd4ac.png?v=1779795411",
+    "aspect": 1,
+    "dimensions": {
+      "w": 110,
+      "d": 60,
+      "h": 45
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#6E4F38",
+      "#C89B6A"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-8294519308547",
+    "name": "Bonbon 4 Seater Folding Dining Table with Inbuilt Seating (Marble Finish Laminate Top & Moonshine White)",
+    "category": "dining-table",
+    "price": 20290,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/bonbon-4-seater-folding-dining-table-with-inbuilt-seating-marble-finish-laminate",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/7_59fa4c8a-eeec-48ca-9856-cd5698ab5067.png?v=1781602855",
+    "aspect": 1,
+    "dimensions": {
+      "w": 156,
+      "d": 85,
+      "h": 75
+    },
+    "dimsEstimated": true,
+    "material": "marble",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "dining"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-8855685464323-46224022536451",
+    "name": "Ruby Coffee Table (Marble Junglewood)",
+    "category": "coffee-table",
+    "price": 4999,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/ruby-coffee-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/121_9ba03bc0-4d80-4d7c-a994-33d221d08992.png?v=1781260487",
+    "aspect": 1,
+    "dimensions": {
+      "w": 110,
+      "d": 60,
+      "h": 45
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-8746551673091-45918831739139",
+    "name": "Bene Side Table (Junglewood)",
+    "category": "side-table",
+    "price": 2730,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/bene-side-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/Junglewood-1.png?v=1778072276",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6232469536936-37768512372904",
+    "name": "Classic Minibar Cabinet (Junglewood)",
+    "category": "dining-table",
+    "price": 7856,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/classic-minibar-cabinet",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/1_77f5a710-4db0-4e93-8887-03a0ccbd9d35.png?v=1777375608",
+    "aspect": 1,
+    "dimensions": {
+      "w": 160,
+      "d": 85,
+      "h": 75
+    },
+    "dimsEstimated": true,
+    "material": "glass",
+    "colors": [],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "dining"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6232472256680-37768525119656",
+    "name": "Dolce 4 Seater Folding Dining Table (Without Chairs) (Junglewood)",
+    "category": "dining-table",
+    "price": 13999,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/dolce-folding-dining-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/201_a222329c-8c11-4d82-b8ac-66df1eaf7ac9.png?v=1780924978",
+    "aspect": 1,
+    "dimensions": {
+      "w": 156,
+      "d": 85,
+      "h": 75
+    },
+    "dimsEstimated": true,
+    "material": "glass",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "dining"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6598186959016-39451778220200",
+    "name": "Tribe Single Bed (Without Headboard) (Junglewood)",
+    "category": "bed",
+    "price": 16450,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/tribe-bed-without-headboard",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/111.jpg?v=1772716273",
+    "aspect": 1,
+    "dimensions": {
+      "w": 92,
+      "d": 132,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6598119850152-39451531346088",
+    "name": "Tribe Right Single Bed with Headboard and 2 Drawers on Right (Junglewood)",
+    "category": "bed",
+    "price": 18350,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/tribe-bed-with-headboard-with-right-side-opening",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/101_66248c75-1e81-412a-834b-6ee7d529c070.png?v=1779278721",
+    "aspect": 1,
+    "dimensions": {
+      "w": 92,
+      "d": 132,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-6598119030952-46197110735107",
+    "name": "Tribe Left Single Bed with Headboard and 2 Drawers on Left (Moonshine White)",
+    "category": "bed",
+    "price": 21250,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/tribe-bed-with-headboard-with-side-opening",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/111.png?v=1779277730",
+    "aspect": 1,
+    "dimensions": {
+      "w": 92,
+      "d": 132,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7502378205443-48180235174147",
+    "name": "Tribe Single Bed Right with Headboard storage and 2 Drawers on Right (Amber Walnut)",
+    "category": "bed",
+    "price": 23500,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/tribe-single-bed-right-with-headboard-storage-and-2-drawers",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/34_da17e000-520f-4943-a4b9-8a6f2e82a549.png?v=1779276290",
+    "aspect": 1,
+    "dimensions": {
+      "w": 92,
+      "d": 132,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7502381482243-42205869441283",
+    "name": "Tribe Single Bed Left with Headboard storage and 2 Drawers on Left (Junglewood)",
+    "category": "bed",
+    "price": 23500,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/tribe-single-bed-left-with-headboard-storage-and-2-drawers",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/33_f864811d-2334-47eb-abdc-9b8a9c7d2daa.png?v=1779275691",
+    "aspect": 1,
+    "dimensions": {
+      "w": 92,
+      "d": 132,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-8733767172355-47903962267907",
+    "name": "Vista Corner Bookshelf (Amber Walnut)",
+    "category": "bookshelf",
+    "price": 7907,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/vista-corner-bookshelf",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/Amber_Walnut.jpg?v=1775201418",
+    "aspect": 1,
+    "dimensions": {
+      "w": 90,
+      "d": 35,
+      "h": 180
+    },
+    "dimsEstimated": true,
+    "material": "steel",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "studio"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-8094425612547-44003964190979",
+    "name": "Bonbon 4 Seater Folding Space Saving Dining Table with Inbuilt Seating (Junglewood)",
+    "category": "dining-table",
+    "price": 19405,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/bonbon-4-seater-folding-dining-table-with-inbuilt-seating",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/Junglewood_ed8e071d-c0de-4eb3-9827-787fe667d5b0.png?v=1778173007",
+    "aspect": 1,
+    "dimensions": {
+      "w": 156,
+      "d": 85,
+      "h": 75
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "dining"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-9227043438851-47737739313411",
+    "name": "Grace Coffee table (Amber Walnut)",
+    "category": "coffee-table",
+    "price": 4862,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/grace-coffee-table",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/grace_FINAL_Amber_walnut.jpg?v=1772196062",
+    "aspect": 1,
+    "dimensions": {
+      "w": 110,
+      "d": 60,
+      "h": 45
+    },
+    "dimsEstimated": true,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC",
+      "#6E4F38"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7791569862915-43114718560515",
+    "name": "Royale 1 set of 5 modular furniture - King Bed, 4 Door Wardrobe, Dresser with Mirror and 2 side tables (Junglewood)",
+    "category": "side-table",
+    "price": 88502,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/royale-1",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/RoyaleLifestyle.jpg?v=1660120259",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803452457219-43144581382403",
+    "name": "Optima 06: Set of 5 Bedroom Furniture - 3 door Wardrobe, Queen Bed, Dresser and Side Tables (Junglewood)",
+    "category": "side-table",
+    "price": 78317,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/optima-06",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Optima6junglewood-min.jpg?v=1660286946",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803450523907-43144576663811",
+    "name": "Optima 05: Set of 5 Bedroom Furniture - 4 door Wardrobe, Queen Bed, Dresser and Side Tables (Moonshine White)",
+    "category": "side-table",
+    "price": 92857,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/optime-05",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Optima5MooonshineWhite.jpg?v=1660286105",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803449245955-43144574599427",
+    "name": "Optima 04: Set of 5 Bedroom Furniture - 4 door Wardrobe, Queen Bed, Dresser and Side Tables (Moonshine White)",
+    "category": "side-table",
+    "price": 94869,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/optima-04",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Optima4MoonshineWhite-min.jpg?v=1660285827",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803498037507-43144821473539",
+    "name": "Modena 12: Set of 5 Bedroom Furniture - 3 door Wardrobe, Queen Bed Right, Dresser and Side Tables (Junglewood)",
+    "category": "side-table",
+    "price": 73999,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/modena-12-set-of-5-bedroom-furniture-3-door-wardrobe-queen-bed-dresser-and-side-tables",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Modena12RJungleWood-min.jpg?v=1660288489",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803497185539-43144818295043",
+    "name": "Modena 11: Set of 5 Bedroom Furniture - 4 door Wardrobe, Queen Bed Right, Dresser and Side Tables (Moonshine White)",
+    "category": "side-table",
+    "price": 86269,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/modena-11-set-of-5-bedroom-furniture-4-door-wardrobe-queen-bed-dresser-and-side-tables",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Modena11RMoonshineWhite-min.jpg?v=1660288227",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803496104195-43144815116547",
+    "name": "Modena 10: Set of 5 Bedroom Furniture - 4 door Wardrobe, Queen Bed Right, Dresser and Side Tables (Junglewood)",
+    "category": "side-table",
+    "price": 79954,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/modena-10-set-of-5-bedroom-furniture-4-door-wardrobe-queen-bed-dresser-and-side-tables",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Modena10RJungleWood-min.jpg?v=1660288059",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803493024003-43144803254531",
+    "name": "Modena 09: Set of 5 Bedroom Furniture - 3 door Wardrobe, Queen Bed Left, Dresser and Side Tables (Moonshine White)",
+    "category": "side-table",
+    "price": 79999,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/modena-09-set-of-5-bedroom-furniture-3-door-wardrobe-king-bed-dresser-and-side-tables",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Modena9LMoonshineWhite-min.jpg?v=1660287638",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803486699779-43144779858179",
+    "name": "Modena 08: Set of 5 Bedroom Furniture - 4 door Wardrobe, Queen Bed  Left, Dresser and Side Tables (Junglewood)",
+    "category": "side-table",
+    "price": 76860,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/modena-08-set-of-5-bedroom-furniture-4-door-wardrobe-king-bed-dresser-and-side-tables",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Modena8LJungleWood-min.jpg?v=1660287285",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803485323523-43144778645763",
+    "name": "Modena 07: Set of 5 Bedroom Furniture - 4 door Wardrobe, Queen Bed Left, Dresser and Side Tables (Junglewood)",
+    "category": "side-table",
+    "price": 79954,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/modena-07-set-of-5-bedroom-furniture-3-door-wardrobe-king-bed-dresser-and-side-tables",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Modena7LJungleWood-min.jpg?v=1660287157",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7007165415592-46182138675459",
+    "name": "Aztec Right Queen Bed with One Drawer on Right (Moonshine White)",
+    "category": "bed",
+    "price": 27911,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/aztec-queen-bed-with-one-drawer-right",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/msw_hh-min_ea59d958-0f9e-4494-95cf-7a47df5956c6.jpg?v=1732865293",
+    "aspect": 1,
+    "dimensions": {
+      "w": 156,
+      "d": 90,
+      "h": 203
+    },
+    "dimsEstimated": false,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7007477989544-40840051261608",
+    "name": "Aztec Left Queen Bed with One Drawer on Left (Junglewood)",
+    "category": "bed",
+    "price": 25233,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/aztec-queen-bed-with-one-drawer-left",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/files/JW_FINAL_2-min.jpg?v=1718701996",
+    "aspect": 1,
+    "dimensions": {
+      "w": 156,
+      "d": 90,
+      "h": 203
+    },
+    "dimsEstimated": false,
+    "material": "engineered wood",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": true,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803614953731-43145211576579",
+    "name": "Finisa 15: Set of 3 Bedroom Furniture - 2 door Wardrobe, Single Bed with Headboard, Dresser (Junglewood)",
+    "category": "bed",
+    "price": 51999,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/finesa-15-set-of-3-bedroom-furniture-2-door-wardrobe-single-bed-with-headboard-dresser",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Finisa15Junglewood-min.jpg?v=1660289136",
+    "aspect": 1,
+    "dimensions": {
+      "w": 92,
+      "d": 132,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803562557699-43145089220867",
+    "name": "Finisa 14: Set of 3 Bedroom Furniture - 2 door 2 drawer Wardrobe, Single Bed with Headboard, Dresser (Moonshine White)",
+    "category": "bed",
+    "price": 58261,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/finesa-14-set-of-3-bedroom-furniture-2-door-wardrobe-single-bed-with-headboard-dresser",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Finisa14MoonshineWhite-min.jpg?v=1660288787",
+    "aspect": 1,
+    "dimensions": {
+      "w": 92,
+      "d": 132,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7803560460547-43145078866179",
+    "name": "Neuvo 13: Set of 3 Bedroom Furniture - 3 door Wardrobe, Single Bed with Headboard Storage, Dresser (Junglewood)",
+    "category": "bed",
+    "price": 63455,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/neuvo-13-set-of-3-bedroom-furniture-3-door-wardrobe-single-bed-with-headboard-storage-dresser",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/Neuvo13JUngleWood-min.jpg?v=1660288649",
+    "aspect": 1,
+    "dimensions": {
+      "w": 92,
+      "d": 132,
+      "h": 100
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  },
+  {
+    "sku": "shopify-7794246058243-43123791298819",
+    "name": "Royale 3: Set of 5 Bedroom Furniture - 3 door Wardrobe, King Bed, Dresser and Side Tables (Moonshine White)",
+    "category": "side-table",
+    "price": 89999,
+    "currency": "INR",
+    "url": "https://studiokook.com/products/royale-3",
+    "image": "https://cdn.shopify.com/s/files/1/0532/1251/2424/products/RoyaleLifestyle_5.jpg?v=1660284918",
+    "aspect": 1,
+    "dimensions": {
+      "w": 45,
+      "d": 45,
+      "h": 55
+    },
+    "dimsEstimated": true,
+    "material": "",
+    "colors": [
+      "#F5F2EC"
+    ],
+    "styleTags": [],
+    "colorFamily": "neutral",
+    "visualWeight": "medium",
+    "fits": [
+      "living",
+      "bedroom"
+    ],
+    "stock": false,
+    "collection": "StudioKook"
+  }
+]
