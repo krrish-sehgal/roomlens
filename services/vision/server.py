@@ -81,6 +81,24 @@ def get_seg():
     return _state["seg_model"], _state["seg_processor"]
 
 
+def get_dino():
+    if _state.get("dino") is None:
+        import pathlib
+
+        import groundingdino
+        from groundingdino.util.inference import load_model
+
+        cfg = str(
+            pathlib.Path(groundingdino.__file__).parent
+            / "config"
+            / "GroundingDINO_SwinT_OGC.py"
+        )
+        _state["dino"] = load_model(
+            cfg, "weights/groundingdino_swint_ogc.pth", device="cpu"
+        )
+    return _state["dino"]
+
+
 def get_sam():
     if _state["sam"] is None:
         sam = build_sam2(
@@ -253,47 +271,57 @@ def objects(req: ImageReq):
         floor_cov = float((ids == 3).mean())
         wall_cov = float((ids == 0).mean())
 
-        furniture = np.zeros((sh, sw), dtype=np.uint8)
-        label_of = np.full((sh, sw), -1, dtype=np.int32)
-        for cid, name in labels.items():
-            if FURNITURE_RE.search(name) and not EXCLUDE_RE.search(name):
-                furniture[ids == cid] = 1
-                label_of[ids == cid] = cid
+        from groundingdino.util.inference import predict as dino_predict
+        from groundingdino.util.inference import load_image as dino_load_image
+        import tempfile
+        import os
 
+        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as f:
+            image.save(f.name, quality=90)
+            tmp = f.name
+        try:
+            _, image_transformed = dino_load_image(tmp)
+            caption = (
+                "sofa . armchair . chair . table . bed . lamp . floor lamp . television . "
+                "plant . pillow . blanket . cushion . bookshelf . cabinet . rug . ottoman . "
+                "stool . bench . desk . clock . ceiling fan ."
+            )
+            boxes, dlogits, phrases = dino_predict(
+                model=get_dino(),
+                image=image_transformed,
+                caption=caption,
+                box_threshold=0.3,
+                text_threshold=0.25,
+                device="cpu",
+            )
+        finally:
+            os.unlink(tmp)
+        order = np.argsort([-float(l) for l in dlogits])[:10]
         candidates = []
-        for cid in np.unique(label_of[label_of >= 0]):
-            mask = (label_of == cid).astype(np.uint8)
-            n, _, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
-            for i in range(1, n):
-                x, y, bw, bh, area = stats[i]
-                if area < 180 or bw < 8 or bh < 8:
-                    continue
-                if area / (bw * bh) < 0.18:
-                    continue
-                candidates.append((int(cid), int(x), int(y), int(bw), int(bh), int(area)))
-        candidates.sort(key=lambda c: -c[5])
-        candidates = candidates[:10]
+        for i in order:
+            cx, cy, bw, bh = [float(v) for v in boxes[i]]
+            candidates.append((phrases[i], cx, cy, bw, bh, float(dlogits[i])))
 
         predictor = get_sam()
         predictor.set_image(np.array(image))
 
         out_objects = []
-        for idx, (cid, x, y, bw, bh, area) in enumerate(candidates):
-            x0 = int(x / sw * W)
-            y0 = int(y / sh * H)
-            x1 = int((x + bw) / sw * W)
-            y1 = int((y + bh) / sh * H)
-            cx = (x0 + x1) / 2
-            cy = (y0 + y1) / 2
+        for idx, (label, cx, cy, bw, bh, score) in enumerate(candidates):
+            x0 = max(0, int((cx - bw / 2) * W))
+            y0 = max(0, int((cy - bh / 2) * H))
+            x1 = min(W, int((cx + bw / 2) * W))
+            y1 = min(H, int((cy + bh / 2) * H))
+            pcx = cx * W
+            pcy = cy * H
             try:
                 masks, scores, _ = predictor.predict(
-                    point_coords=np.array([[cx, cy]]),
+                    point_coords=np.array([[pcx, pcy]]),
                     point_labels=np.array([1]),
                     multimask_output=True,
                 )
                 best = int(np.argmax(scores))
                 mask = masks[best].astype(np.uint8)
-                if mask.sum() < area * 0.4:
+                if mask.sum() < (x1 - x0) * (y1 - y0) * 0.1:
                     box = np.array([x0, y0, x1, y1])
                     masks, scores, _ = predictor.predict(box=box, multimask_output=True)
                     best = int(np.argmax(scores))
@@ -301,10 +329,9 @@ def objects(req: ImageReq):
             except Exception:
                 mask = np.zeros((H, W), dtype=np.uint8)
                 mask[y0:y1, x0:x1] = 1
-            label = labels[cid].split(";")[0].split(",")[0]
             out_objects.append({
                 "id": idx,
-                "label": label,
+                "label": label.split(";")[0].split(",")[0],
                 "bbox": {
                     "x": x0 / W,
                     "y": y0 / H,
