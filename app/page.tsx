@@ -8,7 +8,7 @@ import RoomEditor from "@/components/room-editor";
 import RoomPreview from "@/components/room-preview";
 import RoomProfile from "@/components/room-profile";
 import { rankProducts } from "@/lib/match";
-import { analyzeObjects, analyzeScene, depthToCanvas, onObjectsUpdate, onScanProgress, removeObjects, type SceneScan } from "@/lib/vision-client";
+import { analyzeObjects, analyzeScene, depthToCanvas, onObjectsUpdate, onScanProgress, removeObjects, VISION_API, type SceneScan } from "@/lib/vision-client";
 import type {
   AnalyzeResponse,
   PlaceResponse,
@@ -57,6 +57,7 @@ export default function Home() {
   const [editorOpen, setEditorOpen] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [editorNote, setEditorNote] = useState<string | null>(null);
+  const [clearing, setClearing] = useState(false);
   const pendingEditorOpen = useRef(false);
 
   useEffect(
@@ -442,6 +443,38 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={image} alt="Your room" className="mx-auto max-h-[50vh] w-auto object-contain" />
                 <div className="border-t border-line p-3">
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                  <button
+                    onClick={async () => {
+                      if (!image || clearing) return;
+                      setClearing(true);
+                      try {
+                        const res = await fetch(`${VISION_API}/clear-room`, {
+                          method: "POST",
+                          headers: { "content-type": "application/json" },
+                          body: JSON.stringify({ image }),
+                        });
+                        const { maskPng } = await res.json();
+                        const patched = await fetch(`${VISION_API}/remove`, {
+                          method: "POST",
+                          headers: { "content-type": "application/json" },
+                          body: JSON.stringify({ image, objects: [{ maskPng }] }),
+                        });
+                        const { jpeg } = await patched.json();
+                        setImage(jpeg);
+                        const scan = await analyzeScene(jpeg).catch(() => null);
+                        if (scan) setSceneScan(scan);
+                      } catch {
+                        setEditorNote("Clear room failed — try again.");
+                      } finally {
+                        setClearing(false);
+                      }
+                    }}
+                    disabled={clearing}
+                    className="rounded-full border border-accent/50 bg-accent-soft py-2 text-sm text-accent transition hover:bg-accent hover:text-background disabled:opacity-50"
+                  >
+                    {clearing ? "Clearing…" : "Clear room"}
+                  </button>
                   <button
                     onClick={async () => {
                       setEditorNote(null);
@@ -468,6 +501,12 @@ export default function Home() {
                   >
                     Edit room — select &amp; remove objects
                   </button>
+                  </div>
+                  {clearing && (
+                    <p className="mt-2 text-xs text-accent">
+                      Clearing movable objects — a few minutes on CPU…
+                    </p>
+                  )}
                   {editorNote && (
                     <p className="mt-2 text-xs text-accent">{editorNote}</p>
                   )}

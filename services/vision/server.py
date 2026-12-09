@@ -379,6 +379,49 @@ def remove(req: RemoveReq):
         return {"jpeg": jpeg_data_url(bgr)}
 
 
+STRUCTURAL_IDS = {0, 1, 2, 3, 5, 8, 14}
+
+
+@app.post("/clear-room")
+def clear_room(req: ImageReq):
+    with _lock:
+        image = decode_data_url(req.image)
+        if max(image.size) > 1024:
+            image.thumbnail((1024, 1024))
+        W, H = image.size
+
+        seg_model, seg_processor = get_seg()
+        inputs = seg_processor(images=image, return_tensors="pt").to(DEVICE)
+        with torch.no_grad():
+            logits = seg_model(**inputs).logits
+        ids = logits.argmax(dim=1)[0].detach().cpu().numpy().astype(np.int32)
+        sh, sw = ids.shape
+
+        structural = np.isin(ids, list(STRUCTURAL_IDS))
+        movable = (~structural).astype(np.uint8)
+        n, _, stats, _ = cv2.connectedComponentsWithStats(movable, 8)
+        count = 0
+        union = np.zeros((sh, sw), dtype=np.uint8)
+        for i in range(1, n):
+            x, y, bw, bh, area = stats[i]
+            if area < 150 or bw < 8 or bh < 8:
+                continue
+            if area / (bw * bh) < 0.2:
+                continue
+            union[y : y + bh, x : x + bw] = 1
+            count += 1
+        union = cv2.dilate(union, np.ones((3, 3), np.uint8))
+        full = np.array(
+            Image.fromarray(union * 255).resize((W, H), Image.Resampling.NEAREST)
+        )
+        return {
+            "maskPng": png_data_url((full > 127).astype(np.uint8) * 255),
+            "movableRegions": count,
+            "floorCoverage": float((ids == 3).mean()),
+            "wallCoverage": float((ids == 0).mean()),
+        }
+
+
 if __name__ == "__main__":
     import uvicorn
 

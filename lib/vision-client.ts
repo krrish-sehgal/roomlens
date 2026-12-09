@@ -25,7 +25,7 @@ export interface SceneScan {
   objects: SceneObject[];
 }
 
-const VISION_API =
+export const VISION_API =
   process.env.NEXT_PUBLIC_VISION_API_URL ?? "http://localhost:5055";
 
 const NEAR_METERS = 1.4;
