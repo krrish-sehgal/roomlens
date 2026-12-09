@@ -38,6 +38,8 @@ Single-photo pipeline. User scans/uploads one room photo → browser depth scan 
 - Revisit only if a customer provides 3D models; then model-viewer/WebXR on web, AR Quick Look on iOS.
 
 ## Decisions log
+- 2026-12-09 (later): **browser inference abandoned** (2GB tab, slow model downloads, WASM freezes). Vision moved to warm local FastAPI service (`services/vision/server.py`, port 5055, Apple Silicon MPS): DA-V2 depth (~2s warm), SegFormer labels + SAM2 box-prompt masks (~2s warm), OpenCV Telea removal (~0.2s). Browser worker + @huggingface/transformers removed. Weights are gitignored. Run both: `python3 services/vision/server.py` and `npm run dev`.
+
 - 2026-12-09: single-photo scope confirmed; panoramic paused by founder.
 - 2026-12-09: metric depth + SAM deferred to server-side when needed; no browser attempts.
 - 2026-12-09: demo = free composite always works; photoreal renders behind optional billing.
