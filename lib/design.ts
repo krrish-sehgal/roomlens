@@ -1,5 +1,4 @@
 import type {
-  Category,
   DesignSlot,
   RoomAnalysis,
   RoomDesign,
@@ -89,22 +88,12 @@ export function scoreForSlot(
   return { score, reason: reason ? reason.replace(/^./, (c) => c.toUpperCase()) + "." : "" };
 }
 
-function candidatesForSlot(
-  slot: DesignSlot,
-  analysis: RoomAnalysis,
-  budget: number,
-  chosenSkus: string[],
-): StanzaProduct[] {
-  const pool = PRODUCTS.filter(
-    (p) => p.category === slot.category && p.stock,
-  );
+function candidatesForSlot(slot: DesignSlot, analysis: RoomAnalysis): StanzaProduct[] {
+  const pool = PRODUCTS.filter((p) => p.category === slot.category && p.stock);
   const fits = pool.filter(
-    (p) =>
-      p.dimensions.w <= slot.maxWidthCm * 1.1 &&
-      p.fits.includes(analysis.roomType),
+    (p) => p.dimensions.w <= slot.maxWidthCm * 1.1 && p.fits.includes(analysis.roomType),
   );
-  const usable = fits.length > 0 ? fits : pool;
-  return usable;
+  return fits.length > 0 ? fits : pool;
 }
 
 export function pickForSlot(
@@ -114,7 +103,7 @@ export function pickForSlot(
   chosenSkus: string[],
   count = 3,
 ): SlotPick[] {
-  const pool = candidatesForSlot(slot, analysis, budget, chosenSkus);
+  const pool = candidatesForSlot(slot, analysis);
   return pool
     .map((product) => {
       const { score, reason } = scoreForSlot(product, slot, analysis, budget, chosenSkus);

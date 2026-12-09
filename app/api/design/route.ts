@@ -41,7 +41,7 @@ Reply with ONLY JSON:
 {"name": "3-5 word design name", "concept": "one sentence for a shopper", "slots": [{"id": "slug", "title": "short label", "category": "one of the allowed categories", "why": "...", "maxWidthCm": 200, "budgetShare": 0.45, "colorRole": "anchor|neutral|accent"}]}
 Allowed categories: ${CATEGORIES.join(", ")}`;
 
-function normalizeSlots(raw: Record<string, unknown>, budget: number) {
+function normalizeSlots(raw: Record<string, unknown>) {
   const seen = new Set<string>();
   const rawSlots = Array.isArray(raw.slots) ? (raw.slots as Record<string, unknown>[]) : [];
   const slots = [];
@@ -72,7 +72,7 @@ function normalizeSlots(raw: Record<string, unknown>, budget: number) {
   };
 }
 
-function fallbackSlots(analysis: RoomAnalysis, budget: number) {
+function fallbackSlots(analysis: RoomAnalysis) {
   const has = (kw: string) =>
     analysis.detected.some((d) => d.toLowerCase().includes(kw));
   const templates: Record<string, Array<Partial<{ category: Category; title: string; share: number; role: "anchor" | "accent" | "neutral"; w: number }>>> = {
@@ -149,7 +149,7 @@ export async function POST(request: Request) {
           : [{ text: DESIGN_PROMPT(analysis, floorStats, budget) }],
         60000,
       );
-      plan = normalizeSlots(raw, budget);
+      plan = normalizeSlots(raw);
     } catch (err) {
       console.error("[design] planner error:", String(err));
       fallback = `planner unavailable (${String(err).slice(0, 100)}) — designer defaults used`;
@@ -158,7 +158,7 @@ export async function POST(request: Request) {
     fallback = "demo mode — designer defaults used";
   }
 
-  if (!plan) plan = fallbackSlots(analysis, budget);
+  if (!plan) plan = fallbackSlots(analysis);
   if (!plan) {
     return Response.json({ error: "no slots could be derived" }, { status: 422 });
   }

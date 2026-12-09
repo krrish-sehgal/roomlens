@@ -12,7 +12,6 @@ import type {
   AnalyzeResponse,
   PlaceResponse,
   Placement,
-  Recommendation,
   RenderResponse,
   RoomDesign,
   SlotPick,
