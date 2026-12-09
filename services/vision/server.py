@@ -21,7 +21,7 @@ from sam2.sam2_image_predictor import SAM2ImagePredictor
 
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
 FURNITURE_RE = re.compile(
-    r"sofa|couch|chair|table|bed\b|lamp|television|tv|monitor|cabinet|shelf|bookcase|stool|ottoman|dresser|chest|drawer|plant|flower|rug|carpet|desk|bench",
+    r"sofa|couch|chair|table|bed\b|lamp|television|tv|monitor|cabinet|shelf|bookcase|stool|ottoman|dresser|chest|drawer|plant|flower|rug|carpet|desk|bench|pillow|blanket|cushion|comforter|quilt|throw",
     re.I,
 )
 EXCLUDE_RE = re.compile(
@@ -44,6 +44,19 @@ _state = {
     "seg_processor": None,
     "sam": None,
 }
+
+
+def get_dp2():
+    if _state.get("dp2") is None:
+        from depth_pro_2 import DepthPro2
+        from depth_pro_2.network.fov import FOVEstimator
+        from safetensors.torch import load_file
+
+        model = DepthPro2.from_pretrained("apple/DepthPro2-S", precision=torch.bfloat16)
+        model.fov = FOVEstimator(torch.bfloat16)
+        model.fov.load_state_dict(load_file("weights/depthpro2-focal.safetensors"))
+        _state["dp2"] = model.to(DEVICE).eval()
+    return _state["dp2"]
 
 
 def get_depth():
@@ -170,6 +183,43 @@ def depth(req: ImageReq):
         image = decode_data_url(req.image)
         if max(image.size) > 768:
             image.thumbnail((768, 768))
+        try:
+            import os
+            import tempfile
+            from functools import partial
+
+            from depth_pro_2 import load_rgb
+            from depth_pro_2.model import to_normalized_tensor
+
+            model = get_dp2()
+            with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as f:
+                image.save(f.name, quality=90)
+                tmp = f.name
+            try:
+                rgb, f_px = load_rgb(tmp)
+                transform = partial(to_normalized_tensor, device=torch.device(DEVICE))
+                out = model.infer(transform(rgb), f_px=f_px)
+                depth_m = out["depth"].detach().cpu().numpy().astype(np.float32)
+            finally:
+                os.unlink(tmp)
+            disp = 1.0 / np.maximum(depth_m, 1e-3)
+            mn, mx = float(disp.min()), float(disp.max())
+            disp_n = (disp - mn) / max(mx - mn, 1e-6)
+            h, w = disp_n.shape
+            floor = floor_stats(disp_n)
+            floor["nearMeters"] = float(
+                np.median(depth_m[int(h * 0.92) :, int(w * 0.2) : int(w * 0.8)])
+            )
+            return {
+                "width": w,
+                "height": h,
+                "depthPng": png_data_url((disp_n * 255).astype(np.uint8)),
+                "floor": floor,
+            }
+        except Exception as e:
+            import traceback
+
+            print("DP2 depth failed:", traceback.format_exc())
         out = get_depth()(image)
         pred = out["predicted_depth"]
         if isinstance(pred, torch.Tensor):
@@ -235,11 +285,21 @@ def objects(req: ImageReq):
             y0 = int(y / sh * H)
             x1 = int((x + bw) / sw * W)
             y1 = int((y + bh) / sh * H)
-            box = np.array([x0, y0, x1, y1])
+            cx = (x0 + x1) / 2
+            cy = (y0 + y1) / 2
             try:
-                masks, scores, _ = predictor.predict(box=box, multimask_output=True)
+                masks, scores, _ = predictor.predict(
+                    point_coords=np.array([[cx, cy]]),
+                    point_labels=np.array([1]),
+                    multimask_output=True,
+                )
                 best = int(np.argmax(scores))
                 mask = masks[best].astype(np.uint8)
+                if mask.sum() < area * 0.4:
+                    box = np.array([x0, y0, x1, y1])
+                    masks, scores, _ = predictor.predict(box=box, multimask_output=True)
+                    best = int(np.argmax(scores))
+                    mask = masks[best].astype(np.uint8)
             except Exception:
                 mask = np.zeros((H, W), dtype=np.uint8)
                 mask[y0:y1, x0:x1] = 1
@@ -279,7 +339,7 @@ def remove(req: RemoveReq):
             mask_img = decode_data_url(mask_png).convert("L")
             mask = np.array(mask_img.resize((W, H), Image.Resampling.NEAREST))
             binary = (mask > 127).astype(np.uint8)
-            binary = cv2.dilate(binary, np.ones((7, 7), np.uint8))
+            binary = cv2.dilate(binary, np.ones((3, 3), np.uint8))
             mask_area = float(binary.mean())
             if mask_area > 0.02:
                 try:
