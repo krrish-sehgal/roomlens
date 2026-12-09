@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import CaptureStage from "@/components/capture-stage";
 import RecommendationCard from "@/components/recommendation-card";
 import DesignPanel from "@/components/design-panel";
@@ -8,7 +8,7 @@ import RoomEditor from "@/components/room-editor";
 import RoomPreview from "@/components/room-preview";
 import RoomProfile from "@/components/room-profile";
 import { rankProducts } from "@/lib/match";
-import { analyzeScene, depthToCanvas, onObjectsUpdate, onScanProgress, removeObjects, type SceneScan } from "@/lib/vision-client";
+import { analyzeObjects, analyzeScene, depthToCanvas, onObjectsUpdate, onScanProgress, removeObjects, type SceneScan } from "@/lib/vision-client";
 import type {
   AnalyzeResponse,
   PlaceResponse,
@@ -57,9 +57,18 @@ export default function Home() {
   const [editorOpen, setEditorOpen] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [editorNote, setEditorNote] = useState<string | null>(null);
+  const pendingEditorOpen = useRef(false);
 
   useEffect(
-    () => onObjectsUpdate((scan) => setSceneScan(scan)),
+    () =>
+      onObjectsUpdate((scan) => {
+        setSceneScan(scan);
+        if (pendingEditorOpen.current && scan.objects.length > 0) {
+          pendingEditorOpen.current = false;
+          setEditorNote(null);
+          setEditorOpen(true);
+        }
+      }),
     [],
   );
 
@@ -361,15 +370,15 @@ export default function Home() {
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={depthUrl}
-                  alt="Depth scan"
-                  className="absolute inset-0 h-full w-full object-contain opacity-80"
+                  alt="Depth map"
+                  className="absolute bottom-3 right-3 w-24 rounded-lg border border-line/60 opacity-90 shadow-lg"
                 />
               )}
               <div className="scanline" />
             </div>
             <p className="mt-3 text-sm text-accent">
               {depthUrl
-                ? "Depth scan built — measuring floor plane and furniture positions…"
+                ? "Depth scan built — analyzing your room…"
                 : scanProgress || "Reading the room — building the depth scan…"}
             </p>
             <div className="mt-2 space-y-2">
@@ -446,12 +455,14 @@ export default function Home() {
                         if (scan) setSceneScan(scan);
                         setScanLoading(false);
                       }
-                      if (!scan || scan.objects.length === 0) {
-                        setEditorNote(
-                          scan
-                            ? "No removable objects found — the segmentation model may still be loading. Try again in a few seconds, or continue with placement."
-                            : "Room scan failed — refresh and try again.",
-                        );
+                      if (!scan) {
+                        setEditorNote("Room scan failed — refresh and try again.");
+                        return;
+                      }
+                      if (scan.objects.length === 0) {
+                        pendingEditorOpen.current = true;
+                        setEditorNote("Detecting objects… (first run downloads the model)");
+                        analyzeObjects(image);
                         return;
                       }
                       setEditorOpen(true);

@@ -161,7 +161,6 @@ function extractObjects(
   w: number,
   h: number,
   labels: Record<string, string>,
-  horizonY: number,
 ): SceneObject[] {
   const labelOf = new Int32Array(w * h).fill(-1);
   const furniture = new Uint8Array(w * h);
@@ -212,7 +211,6 @@ function extractObjects(
     const bh = maxB - minT + 1;
     const fill = member.length / (bw * bh);
     if (fill < 0.18) continue;
-    if ((maxB + 1) / h < horizonY - 0.03) continue;
     let bestLabel = -1;
     let bestCount = 0;
     labelCounts.forEach((count, lid) => {
@@ -399,78 +397,64 @@ self.onmessage = async (event: MessageEvent) => {
           segmented: false,
         },
       }, [disparity.buffer]);
+    } catch (err) {
+      report({ kind: "error", id, message: String(err).slice(0, 200) });
+    }
+    return;
+  }
 
+  if (msg.kind === "objects" && msg.dataUrl) {
+    try {
       report({ kind: "stage", id, stage: "objects" });
-
       const seg = await getSeg();
-      let objects: SceneObject[] = [];
-      let segmented = false;
-      let floorCoverage: number | null = null;
-      let wallCoverage: number | null = null;
-      if (seg) {
-        try {
-          const segImage = await rawImage(msg.dataUrl, 640);
-          const inputs = await seg.processor(segImage);
-          const output = await seg.model(inputs);
-          const logits = output.logits;
-          const ldims = logits.dims;
-          const C = ldims[1] ?? 150;
-          const sh = ldims[ldims.length - 2] ?? 0;
-          const sw = ldims[ldims.length - 1] ?? 0;
-          if (sw > 1 && sh > 1) {
-            const ldata = logits.data as Float32Array;
-            const ids = new Uint16Array(sh * sw);
-            for (let i = 0; i < sh * sw; i++) {
-              let best = 0;
-              let bestV = -Infinity;
-              for (let c = 0; c < C; c++) {
-                const v = ldata[c * sh * sw + i];
-                if (v > bestV) {
-                  bestV = v;
-                  best = c;
-                }
-              }
-              ids[i] = best;
-            }
-            objects = extractObjects(ids, sw, sh, seg.labels, horizonY);
-            let floor = 0;
-            let wall = 0;
-            const total = ids.length;
-            for (let i = 0; i < total; i++) {
-              if (ids[i] === ADE.floor) floor++;
-              else if (ids[i] === ADE.wall) wall++;
-            }
-            floorCoverage = floor / total;
-            wallCoverage = wall / total;
-            segmented = true;
-          }
-          report({
-            kind: "progress",
-            stage: "objects",
-            status: "done",
-            message: `${objects.length} objects`,
-          });
-        } catch (err) {
-          report({
-            kind: "progress",
-            stage: "objects",
-            status: "error",
-            message: String(err).slice(0, 120),
-          });
-          segmented = false;
-        }
+      if (!seg) {
+        report({ kind: "objects", id, objects: [] });
+        return;
       }
-
+      const segImage = await rawImage(msg.dataUrl, 640);
+      const inputs = await seg.processor(segImage);
+      const output = await seg.model(inputs);
+      const logits = output.logits;
+      const ldims = logits.dims;
+      const C = ldims[1] ?? 150;
+      const sh = ldims[ldims.length - 2] ?? 0;
+      const sw = ldims[ldims.length - 1] ?? 0;
+      if (sw <= 1 || sh <= 1) {
+        report({ kind: "objects", id, objects: [] });
+        return;
+      }
+      const ldata = logits.data as Float32Array;
+      const ids = new Uint16Array(sh * sw);
+      for (let i = 0; i < sh * sw; i++) {
+        let best = 0;
+        let bestV = -Infinity;
+        for (let c = 0; c < C; c++) {
+          const v = ldata[c * sh * sw + i];
+          if (v > bestV) {
+            bestV = v;
+            best = c;
+          }
+        }
+        ids[i] = best;
+      }
+      const objects = extractObjects(ids, sw, sh, seg.labels);
+      let floor = 0;
+      let wall = 0;
+      const total = ids.length;
+      for (let i = 0; i < total; i++) {
+        if (ids[i] === ADE.floor) floor++;
+        else if (ids[i] === ADE.wall) wall++;
+      }
       report({
         kind: "objects",
         id,
         floor: {
-          horizonY,
-          nearDisparity: near,
+          horizonY: 0.55,
+          nearDisparity: 0.4,
           nearMeters: NEAR_METERS,
-          floorCoverage,
-          wallCoverage,
-          segmented,
+          floorCoverage: floor / total,
+          wallCoverage: wall / total,
+          segmented: true,
         },
         objects: objects.map((o) => ({
           id: o.id,
@@ -481,20 +465,22 @@ self.onmessage = async (event: MessageEvent) => {
           mh: o.mh,
         })),
       }, objects.map((o) => o.mask.buffer));
-      return;
     } catch (err) {
       report({ kind: "error", id, message: String(err).slice(0, 200) });
-      return;
     }
+    return;
   }
 
   if (msg.kind === "remove" && msg.dataUrl && msg.objectMask && msg.mw && msg.mh) {
     try {
+      if (msg.objectMask.byteLength === 0) {
+        throw new Error("empty mask — select the object again");
+      }
       const canvas = await imageToCanvas(msg.dataUrl);
       const ctx = canvas.getContext("2d")!;
       const w = canvas.width;
       const h = canvas.height;
-      const small = new Uint8Array(new Uint8Array(msg.objectMask));
+      const small = new Uint8Array(msg.objectMask);
       const scale = Math.max(w / msg.mw, h / msg.mh);
       const fw = Math.round(msg.mw * scale);
       const fh = Math.round(msg.mh * scale);

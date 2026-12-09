@@ -184,7 +184,12 @@ function getWorker(): Worker {
         if (!base || !msg.floor) return;
         const merged: SceneScan = {
           ...base,
-          floor: msg.floor,
+          floor: {
+            ...base.floor,
+            floorCoverage: msg.floor.floorCoverage,
+            wallCoverage: msg.floor.wallCoverage,
+            segmented: msg.floor.segmented,
+          },
           objects: (msg.objects ?? []).map((o) => ({
             id: o.id,
             label: o.label,
@@ -257,6 +262,12 @@ export function analyzeScene(dataUrl: string): Promise<SceneScan> {
   });
 }
 
+export function analyzeObjects(dataUrl: string): void {
+  const id = ++reqId;
+  const w = getWorker();
+  w.postMessage({ kind: "objects", id, dataUrl });
+}
+
 export function removeObjects(
   dataUrl: string,
   objects: SceneObject[],
@@ -265,7 +276,7 @@ export function removeObjects(
   const w = getWorker();
   return new Promise<string>((resolve, reject) => {
     pending.set(id, { resolve: resolve as never, reject });
-    const objectMask = objects[0].mask;
+    const objectMask = objects[0].mask.slice();
     w.postMessage(
       { kind: "remove", id, dataUrl, objectMask: objectMask.buffer, mw: objects[0].mw, mh: objects[0].mh },
       [objectMask.buffer],
