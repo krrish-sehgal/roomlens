@@ -282,6 +282,7 @@ def objects(req: ImageReq):
         try:
             _, image_transformed = dino_load_image(tmp)
             caption = (
+                "furniture . objects . decorations . fixtures . items . "
                 "sofa . armchair . chair . table . bed . lamp . floor lamp . television . "
                 "plant . pillow . blanket . cushion . bookshelf . cabinet . rug . ottoman . "
                 "stool . bench . desk . clock . ceiling fan ."
@@ -290,13 +291,13 @@ def objects(req: ImageReq):
                 model=get_dino(),
                 image=image_transformed,
                 caption=caption,
-                box_threshold=0.3,
-                text_threshold=0.25,
+                box_threshold=0.25,
+                text_threshold=0.2,
                 device="cpu",
             )
         finally:
             os.unlink(tmp)
-        order = np.argsort([-float(l) for l in dlogits])[:10]
+        order = np.argsort([-float(l) for l in dlogits])[:15]
         candidates = []
         for i in order:
             cx, cy, bw, bh = [float(v) for v in boxes[i]]
