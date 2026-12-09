@@ -58,6 +58,7 @@ export default function Home() {
   const [removing, setRemoving] = useState(false);
   const [editorNote, setEditorNote] = useState<string | null>(null);
   const [clearing, setClearing] = useState(false);
+  const [history, setHistory] = useState<{ image: string; scan: SceneScan | null }[]>([]);
   const pendingEditorOpen = useRef(false);
 
   useEffect(
@@ -187,8 +188,24 @@ export default function Home() {
 
   const [editorError, setEditorError] = useState<string | null>(null);
 
+  const pushHistory = () => {
+    if (!image) return;
+    setHistory((h) => [...h.slice(-9), { image, scan: sceneScan }]);
+  };
+
+  const undo = () => {
+    setHistory((h) => {
+      if (h.length === 0) return h;
+      const prev = h[h.length - 1];
+      setImage(prev.image);
+      setSceneScan(prev.scan);
+      return h.slice(0, -1);
+    });
+  };
+
   const removeSelected = async (objects: SceneScan["objects"]) => {
     if (!image || !objects.length) return;
+    pushHistory();
     setRemoving(true);
     setEditorError(null);
     let current = image;
@@ -443,10 +460,19 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={image} alt="Your room" className="mx-auto max-h-[50vh] w-auto object-contain" />
                 <div className="border-t border-line p-3">
+                  {history.length > 0 && (
+                    <button
+                      onClick={undo}
+                      className="mb-2 rounded-full border border-line px-4 py-1.5 text-xs text-muted transition hover:border-accent hover:text-accent"
+                    >
+                      ↩ Undo last edit
+                    </button>
+                  )}
                   <div className="mt-2 grid grid-cols-2 gap-2">
                   <button
                     onClick={async () => {
                       if (!image || clearing) return;
+                      pushHistory();
                       setClearing(true);
                       try {
                         const res = await fetch(`${VISION_API}/clear-room`, {
