@@ -4,10 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import CaptureStage from "@/components/capture-stage";
 import RecommendationCard from "@/components/recommendation-card";
 import DesignPanel from "@/components/design-panel";
+import RoomEditor from "@/components/room-editor";
 import RoomPreview from "@/components/room-preview";
 import RoomProfile from "@/components/room-profile";
 import { rankProducts } from "@/lib/match";
-import { analyzeScene, depthToCanvas, type SceneScan } from "@/lib/vision-client";
+import { analyzeScene, depthToCanvas, onScanProgress, removeObjects, type SceneScan } from "@/lib/vision-client";
 import type {
   AnalyzeResponse,
   PlaceResponse,
@@ -52,6 +53,27 @@ export default function Home() {
   const [sceneScan, setSceneScan] = useState<SceneScan | null>(null);
   const [scanLoading, setScanLoading] = useState(false);
   const [depthUrl, setDepthUrl] = useState<string | null>(null);
+  const [scanProgress, setScanProgress] = useState<string>("");
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [removing, setRemoving] = useState(false);
+
+  useEffect(
+    () =>
+      onScanProgress((p) => {
+        const label =
+          p.status === "initiate" || p.status === "progress"
+            ? `${p.stage === "depth" ? "Depth model" : "Segmentation model"}${
+                p.file ? ` — ${p.file.split("/").pop()}` : ""
+              }${typeof p.progress === "number" ? ` — ${Math.round(p.progress)}%` : ""}`
+            : p.status === "done"
+              ? `${p.stage === "depth" ? "Depth model" : "Segmentation model"} ready`
+              : p.status === "error"
+                ? `Segmentation unavailable — continuing with depth only`
+                : "";
+        setScanProgress(label);
+      }),
+    [],
+  );
   const [placeMeta, setPlaceMeta] = useState<{
     reasoning: string;
     spotHint: string;
@@ -145,6 +167,24 @@ export default function Home() {
         wallAdjacency: "free-standing",
       });
     }
+  };
+
+  const removeSelected = async (objects: SceneScan["objects"]) => {
+    if (!image || !objects.length) return;
+    setRemoving(true);
+    let current = image;
+    for (const obj of objects) {
+      try {
+        current = await removeObjects(current, [obj]);
+        setImage(current);
+      } catch {
+        break;
+      }
+    }
+    setRemoving(false);
+    setEditorOpen(false);
+    const scan = await analyzeScene(current).catch(() => null);
+    if (scan) setSceneScan(scan);
   };
 
   const reset = () => {
@@ -315,7 +355,7 @@ export default function Home() {
             <p className="mt-3 text-sm text-accent">
               {depthUrl
                 ? "Depth scan built — measuring floor plane and furniture positions…"
-                : "Reading the room — building the depth scan…"}
+                : scanProgress || "Reading the room — building the depth scan…"}
             </p>
             <div className="mt-2 space-y-2">
               <div className="shimmer h-4 w-2/3 rounded-full" />
@@ -380,6 +420,22 @@ export default function Home() {
               <div className="fade-up overflow-hidden rounded-3xl border border-line">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={image} alt="Your room" className="w-full" />
+                <div className="border-t border-line p-3">
+                  <button
+                    onClick={async () => {
+                      if (!sceneScan) {
+                        setScanLoading(true);
+                        const scan = await analyzeScene(image).catch(() => null);
+                        if (scan) setSceneScan(scan);
+                        setScanLoading(false);
+                      }
+                      setEditorOpen(true);
+                    }}
+                    className="w-full rounded-full border border-line py-2 text-sm text-muted transition hover:border-accent hover:text-accent"
+                  >
+                    Edit room — select &amp; remove objects
+                  </button>
+                </div>
               </div>
               <RoomProfile analysis={result.analysis} scan={sceneScan} />
             </div>
@@ -407,6 +463,18 @@ export default function Home() {
           </>
         )}
       </main>
+
+      {editorOpen && sceneScan && sceneScan.objects.length > 0 && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm">
+          <RoomEditor
+            imageDataUrl={image!}
+            objects={sceneScan.objects}
+            busy={removing}
+            onRemove={(objs) => void removeSelected(objs)}
+            onClose={() => setEditorOpen(false)}
+          />
+        </div>
+      )}
 
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
