@@ -25,7 +25,11 @@ type DepthPipeline = (
 
 type SegModel = {
   (input: Record<string, unknown>): Promise<{
-    logits: { argmax: (o: { dim: number }) => Promise<{ dims: number[]; data: ArrayLike<number> }> };
+    logits: {
+      dims: number[];
+      data: Float32Array;
+      argmax: (o: { dim: number }) => Promise<{ dims: number[]; data: ArrayLike<number> }>;
+    };
   }>;
   config?: { id2label?: Record<string, string> };
 };
