@@ -364,9 +364,10 @@ self.onmessage = async (event: MessageEvent) => {
           const inputs = await seg.processor(segImage);
           const output = await seg.model(inputs);
           const ids = await output.logits.argmax({ dim: 1 });
-          const sw = ids.dims[1] ?? 0;
-          const sh = ids.dims[0] ?? 0;
-          if (sw && sh) {
+          const dims = ids.dims;
+          const sh = dims[dims.length - 2] ?? 0;
+          const sw = dims[dims.length - 1] ?? 0;
+          if (sw > 1 && sh > 1) {
             objects = extractObjects(ids.data, sw, sh, seg.labels);
             let floor = 0;
             let wall = 0;
@@ -379,7 +380,19 @@ self.onmessage = async (event: MessageEvent) => {
             wallCoverage = wall / total;
             segmented = true;
           }
-        } catch {
+          report({
+            kind: "progress",
+            stage: "objects",
+            status: "done",
+            message: `${objects.length} objects`,
+          });
+        } catch (err) {
+          report({
+            kind: "progress",
+            stage: "objects",
+            status: "error",
+            message: String(err).slice(0, 120),
+          });
           segmented = false;
         }
       }

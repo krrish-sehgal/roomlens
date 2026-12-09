@@ -56,6 +56,7 @@ export default function Home() {
   const [scanProgress, setScanProgress] = useState<string>("");
   const [editorOpen, setEditorOpen] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const [editorNote, setEditorNote] = useState<string | null>(null);
 
   useEffect(
     () =>
@@ -423,11 +424,21 @@ export default function Home() {
                 <div className="border-t border-line p-3">
                   <button
                     onClick={async () => {
-                      if (!sceneScan) {
+                      setEditorNote(null);
+                      let scan = sceneScan;
+                      if (!scan) {
                         setScanLoading(true);
-                        const scan = await analyzeScene(image).catch(() => null);
+                        scan = await analyzeScene(image).catch(() => null);
                         if (scan) setSceneScan(scan);
                         setScanLoading(false);
+                      }
+                      if (!scan || scan.objects.length === 0) {
+                        setEditorNote(
+                          scan
+                            ? "No removable objects found — the segmentation model may still be loading. Try again in a few seconds, or continue with placement."
+                            : "Room scan failed — refresh and try again.",
+                        );
+                        return;
                       }
                       setEditorOpen(true);
                     }}
@@ -435,6 +446,9 @@ export default function Home() {
                   >
                     Edit room — select &amp; remove objects
                   </button>
+                  {editorNote && (
+                    <p className="mt-2 text-xs text-accent">{editorNote}</p>
+                  )}
                 </div>
               </div>
               <RoomProfile analysis={result.analysis} scan={sceneScan} />
