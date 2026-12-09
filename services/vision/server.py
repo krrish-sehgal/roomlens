@@ -1,12 +1,16 @@
 import base64
+import importlib.util
 import io
+import os
 import re
+import sys
 import threading
+import types
 
 import cv2
 import numpy as np
 import torch
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
 from pydantic import BaseModel
@@ -28,6 +32,25 @@ EXCLUDE_RE = re.compile(
     r"floor|wall|ceiling|sky|curtain|window|door|painting|wardrobe|closet", re.I
 )
 NEAR_METERS = 1.4
+SAM3_CHECKPOINT_SIZE = 3_450_062_241
+SAM3_PROMPTS = (
+    "sofa",
+    "chair",
+    "bed",
+    "table",
+    "lamp",
+    "floor lamp",
+    "television",
+    "plant",
+    "pillow",
+    "blanket",
+    "cushion",
+    "bookshelf",
+    "cabinet",
+    "rug",
+    "clock",
+    "ceiling fan",
+)
 
 app = FastAPI(title="Stanza Vision Service")
 app.add_middleware(
@@ -108,6 +131,101 @@ def get_sam():
         )
         _state["sam"] = SAM2ImagePredictor(sam)
     return _state["sam"]
+
+
+def import_sam3_image():
+    importlib.import_module("torchvision")
+    stubbed = []
+    if importlib.util.find_spec("triton") is None:
+        triton = types.ModuleType("triton")
+        triton.jit = lambda fn: fn
+        language = types.ModuleType("triton.language")
+        language.constexpr = object
+        triton.language = language
+        sys.modules["triton"] = triton
+        sys.modules["triton.language"] = language
+        stubbed.extend(["triton", "triton.language"])
+    if importlib.util.find_spec("decord") is None:
+        decord = types.ModuleType("decord")
+        decord.cpu = lambda *args: None
+        decord.VideoReader = object
+        sys.modules["decord"] = decord
+        stubbed.append("decord")
+    try:
+        from sam3.model.decoder import TransformerDecoder
+        from sam3.model.position_encoding import PositionEmbeddingSine
+        from sam3.model.sam3_image_processor import Sam3Processor
+        from sam3.model_builder import build_sam3_image_model
+    finally:
+        for name in stubbed:
+            sys.modules.pop(name, None)
+    return build_sam3_image_model, PositionEmbeddingSine, TransformerDecoder, Sam3Processor
+
+
+def get_sam3():
+    if _state.get("sam3") is None:
+        checkpoint = os.environ.get("SAM3_CHECKPOINT_PATH", "weights/sam3.pt")
+        if not os.path.isfile(checkpoint):
+            raise RuntimeError(f"SAM 3 checkpoint not found: {checkpoint}")
+        actual_size = os.path.getsize(checkpoint)
+        if actual_size != SAM3_CHECKPOINT_SIZE:
+            raise RuntimeError(
+                f"SAM 3 checkpoint is incomplete: {checkpoint} is {actual_size} bytes; "
+                f"expected {SAM3_CHECKPOINT_SIZE} bytes"
+            )
+        device = os.environ.get("SAM3_DEVICE", DEVICE)
+        if device == "mps" and not torch.backends.mps.is_available():
+            raise RuntimeError("SAM3_DEVICE=mps but MPS is unavailable")
+        if device.startswith("cuda") and not torch.cuda.is_available():
+            raise RuntimeError(f"SAM3_DEVICE={device} but CUDA is unavailable")
+
+        (
+            build_sam3_image_model,
+            PositionEmbeddingSine,
+            TransformerDecoder,
+            Sam3Processor,
+        ) = import_sam3_image()
+        if device.startswith("cuda"):
+            model = build_sam3_image_model(
+                checkpoint_path=checkpoint,
+                load_from_HF=False,
+                device="cuda",
+                enable_inst_interactivity=False,
+            )
+        else:
+            original_init = PositionEmbeddingSine.__init__
+            original_get_coords = TransformerDecoder._get_coords
+            PositionEmbeddingSine.__init__ = (
+                lambda self, *args, **kwargs: original_init(
+                    self, *args, **{**kwargs, "precompute_resolution": None}
+                )
+            )
+            TransformerDecoder._get_coords = staticmethod(
+                lambda h, w, device: original_get_coords(
+                    h, w, "cpu" if device == "cuda" else device
+                )
+            )
+            try:
+                model = build_sam3_image_model(
+                    checkpoint_path=checkpoint,
+                    load_from_HF=False,
+                    device="cpu",
+                    enable_inst_interactivity=False,
+                )
+            finally:
+                PositionEmbeddingSine.__init__ = original_init
+                TransformerDecoder._get_coords = staticmethod(original_get_coords)
+            model = model.to(device).eval()
+            decoder = model.transformer.decoder
+            if decoder.compilable_cord_cache is not None:
+                decoder.compilable_cord_cache = tuple(
+                    tensor.to(device) for tensor in decoder.compilable_cord_cache
+                )
+        processor = Sam3Processor(
+            model, device=device, confidence_threshold=0.25
+        )
+        _state["sam3"] = (model, processor)
+    return _state["sam3"]
 
 
 def get_lama():
@@ -349,6 +467,55 @@ def objects(req: ImageReq):
                 "segmented": True,
             },
         }
+
+
+@app.post("/objects-sam3")
+def objects_sam3(req: ImageReq):
+    with _lock:
+        image = decode_data_url(req.image)
+        if max(image.size) > 1024:
+            image.thumbnail((1024, 1024))
+        W, H = image.size
+        try:
+            _, processor = get_sam3()
+            state = processor.set_image(image)
+            candidates = []
+            for label in SAM3_PROMPTS:
+                output = processor.set_text_prompt(state=state, prompt=label)
+                masks = output["masks"].detach().cpu().numpy()
+                scores = output["scores"].detach().cpu().numpy()
+                for mask, score in zip(masks, scores):
+                    candidates.append((float(score), label, np.squeeze(mask)))
+        except Exception as e:
+            import traceback
+
+            print("SAM 3 detection failed:", traceback.format_exc())
+            raise HTTPException(
+                status_code=503,
+                detail=f"SAM 3 unavailable: {type(e).__name__}: {e}",
+            ) from e
+
+        candidates.sort(key=lambda candidate: candidate[0], reverse=True)
+        out_objects = []
+        for score, label, mask in candidates[:30]:
+            mask = mask.astype(np.uint8)
+            ys, xs = np.nonzero(mask)
+            if not len(xs):
+                continue
+            x0, x1 = int(xs.min()), int(xs.max()) + 1
+            y0, y1 = int(ys.min()), int(ys.max()) + 1
+            out_objects.append({
+                "id": len(out_objects),
+                "label": label,
+                "bbox": {
+                    "x": x0 / W,
+                    "y": y0 / H,
+                    "w": (x1 - x0) / W,
+                    "h": (y1 - y0) / H,
+                },
+                "maskPng": png_data_url(mask * 255),
+            })
+        return {"objects": out_objects}
 
 
 @app.post("/remove")
