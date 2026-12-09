@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import CaptureStage from "@/components/capture-stage";
 import RecommendationCard from "@/components/recommendation-card";
+import DesignPanel from "@/components/design-panel";
 import RoomPreview from "@/components/room-preview";
 import RoomProfile from "@/components/room-profile";
 import { rankProducts } from "@/lib/match";
@@ -13,6 +14,9 @@ import type {
   Placement,
   Recommendation,
   RenderResponse,
+  RoomDesign,
+  SlotPick,
+  StanzaProduct,
 } from "@/lib/types";
 
 type Stage = "capture" | "analyzing" | "results";
@@ -39,7 +43,9 @@ export default function Home() {
   const [stage, setStage] = useState<Stage>("capture");
   const [image, setImage] = useState<string | null>(null);
   const [result, setResult] = useState<AnalyzeResponse | null>(null);
-  const [selected, setSelected] = useState<Recommendation | null>(null);
+  const [selected, setSelected] = useState<StanzaProduct | null>(null);
+  const [design, setDesign] = useState<{ loading: boolean; data: RoomDesign | null; fallback?: string }>({ loading: false, data: null, fallback: undefined });
+  const [budget, setBudget] = useState(75000);
   const [render, setRender] = useState<{
     loading: boolean;
     response: RenderResponse | null;
@@ -104,9 +110,9 @@ export default function Home() {
     }
   };
 
-  const placeInRoom = async (rec: Recommendation) => {
+  const placeInRoom = async (product: StanzaProduct) => {
     if (!image) return;
-    setSelected(rec);
+    setSelected(product);
     setRender({ loading: false, response: null });
     let scan = sceneScan;
     if (!scan) {
@@ -121,7 +127,7 @@ export default function Home() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           image,
-          product: rec.product,
+          product,
           floorStats: scan?.floor ?? { horizonY: 0.55, nearDisparity: 0.4, nearMeters: 1.4, floorCoverage: null, wallCoverage: null, segmented: false },
         }),
       });
@@ -147,7 +153,65 @@ export default function Home() {
     setImage(null);
     setResult(null);
     setSelected(null);
+    setDesign({ loading: false, data: null, fallback: undefined });
     setRender({ loading: false, response: null });
+  };
+
+  const generateDesign = async () => {
+    if (!image || !result) return;
+    setDesign((d) => ({ ...d, loading: true }));
+    let scan = sceneScan;
+    if (!scan) {
+      scan = await analyzeScene(image).catch(() => null);
+      if (scan) setSceneScan(scan);
+    }
+    try {
+      const res = await fetch("/api/design", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          image,
+          analysis: result.analysis,
+          floorStats: scan?.floor ?? { horizonY: 0.55, nearDisparity: 0.4, nearMeters: 1.4, floorCoverage: null, wallCoverage: null, segmented: false },
+          budget,
+        }),
+      });
+      const json = (await res.json()) as {
+        design?: RoomDesign;
+        fallback?: string;
+        error?: string;
+      };
+      if (!json.design) throw new Error(json.error);
+      setDesign({ loading: false, data: json.design, fallback: json.fallback });
+    } catch (err) {
+      setDesign({
+        loading: false,
+        data: null,
+        fallback: `design failed — ${String(err).slice(0, 80)}`,
+      });
+    }
+  };
+
+  const swapSlotPick = (slotId: string, pick: SlotPick) => {
+    setDesign((d) => {
+      if (!d.data) return d;
+      const slots = d.data.slots.map((slot) =>
+        slot.id === slotId
+          ? {
+              ...slot,
+              picks: [
+                pick,
+                ...slot.picks.filter((p) => p.product.sku !== pick.product.sku),
+              ],
+            }
+          : slot,
+      );
+      const total = slots.reduce(
+        (sum, s) => sum + (s.picks[0]?.product.price ?? 0),
+        0,
+      );
+      return { ...d, data: { ...d.data, slots, totalChosen: total } };
+    });
   };
 
   const providerChip = result && (
@@ -263,7 +327,56 @@ export default function Home() {
         )}
 
         {stage === "results" && result && image && (
-          <section className="grid gap-6 lg:grid-cols-[1.05fr_1fr]">
+          <>
+            <section className="fade-up mb-8 rounded-3xl border border-line bg-panel p-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex-1 min-w-56">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
+                    Design my room
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted">
+                    One coherent shopping list — sized to your room, split across
+                    your budget.
+                  </p>
+                </div>
+                <label className="flex items-center gap-2 text-sm text-muted">
+                  Budget ₹
+                  <input
+                    type="number"
+                    min={5000}
+                    step={5000}
+                    value={budget}
+                    onChange={(e) => setBudget(Number(e.target.value) || 75000)}
+                    className="w-32 rounded-xl border border-line bg-panel-2 px-3 py-2 text-foreground outline-none focus:border-accent"
+                  />
+                </label>
+                <button
+                  onClick={() => void generateDesign()}
+                  disabled={design.loading}
+                  className="rounded-full bg-accent px-6 py-2.5 font-medium text-background transition hover:brightness-110 disabled:opacity-60"
+                >
+                  {design.loading
+                    ? "Designing…"
+                    : design.data
+                      ? "Regenerate design"
+                      : "Generate design"}
+                </button>
+              </div>
+            </section>
+
+            {design.data && (
+              <div className="mb-8">
+                <DesignPanel
+                  design={design.data}
+                  fallback={design.fallback}
+                  onSwap={swapSlotPick}
+                  onPlace={(p) => void placeInRoom(p)}
+                  busySku={selected?.sku}
+                />
+              </div>
+            )}
+
+            <section className="grid gap-6 lg:grid-cols-[1.05fr_1fr]">
             <div className="space-y-6">
               <div className="fade-up overflow-hidden rounded-3xl border border-line">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -286,21 +399,22 @@ export default function Home() {
                 <RecommendationCard
                   key={rec.product.sku}
                   rec={rec}
-                  onPlace={() => void placeInRoom(rec)}
-                  busy={render.loading && selected?.product.sku === rec.product.sku}
+                  onPlace={() => void placeInRoom(rec.product)}
+                  busy={render.loading && selected?.sku === rec.product.sku}
                 />
               ))}
             </div>
           </section>
+          </>
         )}
       </main>
 
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
           <RoomPreview
-            key={selected.product.sku}
+            key={selected.sku}
             imageDataUrl={image!}
-            product={selected.product}
+            product={selected}
             placement={placement}
             reasoning={placeMeta.reasoning}
             spotHint={placeMeta.spotHint}

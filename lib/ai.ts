@@ -113,6 +113,35 @@ async function extractJson(res: Response): Promise<Record<string, unknown>> {
   return JSON.parse(cleaned.slice(start, end + 1)) as Record<string, unknown>;
 }
 
+export async function geminiJsonCall(parts: unknown[], timeoutMs = 45000): Promise<Record<string, unknown>> {
+  const models = [GEMINI_ANALYZE_MODEL, GEMINI_FALLBACK_MODEL];
+  let lastErr = "";
+  for (const model of models) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "x-goog-api-key": process.env.GEMINI_API_KEY!,
+          },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: { responseMimeType: "application/json", temperature: 0.4 },
+          }),
+          signal: AbortSignal.timeout(timeoutMs),
+        },
+      );
+      return await extractJson(res);
+    } catch (err) {
+      lastErr = String(err).slice(0, 140);
+      await new Promise((r) => setTimeout(r, 800));
+    }
+  }
+  throw new Error(lastErr || "gemini call failed");
+}
+
 export async function analyzeRoomImage(
   imageDataUrl: string,
 ): Promise<RoomAnalysis> {
@@ -127,7 +156,7 @@ export async function analyzeRoomImage(
           {
             parts: [
               { text: ANALYZE_PROMPT },
-              { inline_data: { mime_type: mime, data } },
+              { inlineData: { mimeType: mime, data } },
             ],
           },
         ],
@@ -226,7 +255,7 @@ export async function renderInRoom(
               {
                 parts: [
                   { text: renderPrompt(product, spot) },
-                  { inline_data: { mime_type: mime, data } },
+                  { inlineData: { mimeType: mime, data } },
                 ],
               },
             ],
@@ -349,7 +378,7 @@ async function geminiPlace(
           {
             parts: [
               { text: PLACE_PROMPT(stats, product) },
-              { inline_data: { mime_type: mime, data } },
+              { inlineData: { mimeType: mime, data } },
             ],
           },
         ],

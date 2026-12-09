@@ -49,6 +49,31 @@ export interface StanzaProduct {
 
 export type Product = StanzaProduct;
 
+export interface SlotPick {
+  product: StanzaProduct;
+  score: number;
+  reason: string;
+}
+
+export interface DesignSlot {
+  id: string;
+  title: string;
+  category: Category;
+  why: string;
+  maxWidthCm: number;
+  budgetShare: number;
+  colorRole: "anchor" | "accent" | "neutral";
+  picks: SlotPick[];
+}
+
+export interface RoomDesign {
+  name: string;
+  concept: string;
+  budget: number;
+  totalChosen: number;
+  slots: DesignSlot[];
+}
+
 export interface OpenSpot {
   x: number; // center X, 0-1 of image width
   y: number; // ground line Y, 0-1 of image height (1 = bottom)
