@@ -97,10 +97,8 @@ def get_sd():
         from diffusers import StableDiffusionInpaintPipeline
 
         _state["sd"] = StableDiffusionInpaintPipeline.from_pretrained(
-            "runwayml/stable-diffusion-inpainting",
-            torch_dtype=torch.float16,
-            variant="fp16",
-        ).to(DEVICE)
+            "runwayml/stable-diffusion-inpainting"
+        ).to("cpu")
     return _state["sd"]
 
 
@@ -109,11 +107,11 @@ def diffusion_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
     W, H = image.size
     ratio = W / H
     if ratio >= 1:
-        w = 768
-        h = max(512, int(round(w / ratio / 64)) * 64)
+        w = 512
+        h = max(384, int(round(w / ratio / 64)) * 64)
     else:
-        h = 768
-        w = max(512, int(round(h * ratio / 64)) * 64)
+        h = 512
+        w = max(384, int(round(h * ratio / 64)) * 64)
     small = image.resize((w, h))
     mask_img = Image.fromarray((mask * 255).astype(np.uint8)).resize((w, h))
     out = pipe(
@@ -121,7 +119,7 @@ def diffusion_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
         negative_prompt="furniture, objects, people, text, watermark, blurry, distorted, smeared",
         image=small,
         mask_image=mask_img,
-        num_inference_steps=20,
+        num_inference_steps=8,
         guidance_scale=7.5,
     ).images[0]
     return out.resize((W, H))
