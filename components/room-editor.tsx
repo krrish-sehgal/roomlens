@@ -24,12 +24,14 @@ export default function RoomEditor({
   imageDataUrl,
   objects,
   busy,
+  error,
   onRemove,
   onClose,
 }: {
   imageDataUrl: string;
   objects: SceneObject[];
   busy: boolean;
+  error?: string | null;
   onRemove: (selected: SceneObject[]) => void;
   onClose: () => void;
 }) {
@@ -117,7 +119,7 @@ export default function RoomEditor({
         <canvas
           ref={canvasRef}
           onPointerDown={onPointerDown}
-          className={`block h-auto w-full ${busy ? "" : "cursor-pointer"}`}
+          className={`mx-auto block h-auto max-h-[60vh] w-auto object-contain ${busy ? "" : "cursor-pointer"}`}
         />
         {busy && (
           <div className="absolute inset-0 flex items-center justify-center bg-background/60">
@@ -163,6 +165,11 @@ export default function RoomEditor({
           {" · free patch quality — walls look clean, textured floors smear"}
         </p>
         <div className="flex gap-2">
+          {error && (
+            <span className="mr-2 self-center text-xs text-red-400">
+              Erase failed: {error}
+            </span>
+          )}
           <button
             onClick={onClose}
             className="rounded-full border border-line px-5 py-2 text-sm transition hover:border-accent"

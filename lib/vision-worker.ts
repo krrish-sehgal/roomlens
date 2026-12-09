@@ -161,12 +161,13 @@ function extractObjects(
   w: number,
   h: number,
   labels: Record<string, string>,
+  horizonY: number,
 ): SceneObject[] {
-  const furniture = new Uint8Array(w * h);
   const labelOf = new Int32Array(w * h).fill(-1);
+  const furniture = new Uint8Array(w * h);
   for (let i = 0; i < w * h; i++) {
     const name = labels[String(ids[i])] ?? "";
-    if (FURNITURE_RE.test(name) && !/floor|wall|ceiling|sky|curtain|window|door|painting/i.test(name)) {
+    if (FURNITURE_RE.test(name) && !/floor|wall|ceiling|sky|curtain|window|door|painting|wardrobe|closet/i.test(name)) {
       furniture[i] = 1;
       labelOf[i] = ids[i] as number;
     }
@@ -199,18 +200,19 @@ function extractObjects(
         py > 0 ? p - w : -1, py < h - 1 ? p + w : -1,
       ];
       for (const q of neighbors) {
-        if (q >= 0 && furniture[q] && !visited[q]) {
+        if (q >= 0 && furniture[q] && !visited[q] && labelOf[q] === labelOf[start]) {
           visited[q] = 1;
           stack.push(q);
         }
       }
     }
-    if (member.length < 220) continue;
+    if (member.length < 160) continue;
     if (maxB - minT < 12 || maxL - minL < 12) continue;
     const bw = maxL - minL + 1;
     const bh = maxB - minT + 1;
     const fill = member.length / (bw * bh);
     if (fill < 0.18) continue;
+    if ((maxB + 1) / h < horizonY - 0.03) continue;
     let bestLabel = -1;
     let bestCount = 0;
     labelCounts.forEach((count, lid) => {
@@ -231,20 +233,44 @@ function extractObjects(
   return objects.slice(0, 12).map((o, i) => ({ ...o, id: i }));
 }
 
-function dilate(mask: Uint8Array, w: number, h: number, radius: number): Uint8Array {
-  const out = new Uint8Array(mask.length);
+function maskBBox(mask: Uint8Array, w: number, h: number) {
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       if (!mask[y * w + x]) continue;
-      for (let dy = -radius; dy <= radius; dy++) {
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+    }
+  }
+  return { x0, y0, x1, y1 };
+}
+
+function dilate(mask: Uint8Array, w: number, h: number, radius: number): Uint8Array {
+  const out = new Uint8Array(mask.length);
+  const bb = maskBBox(mask, w, h);
+  const x0 = Math.max(0, bb.x0 - radius);
+  const x1 = Math.min(w - 1, bb.x1 + radius);
+  const y0 = Math.max(0, bb.y0 - radius);
+  const y1 = Math.min(h - 1, bb.y1 + radius);
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      if (out[y * w + x]) continue;
+      let hit = false;
+      for (let dy = -radius; dy <= radius && !hit; dy++) {
         const ny = y + dy;
         if (ny < 0 || ny >= h) continue;
         const reach = Math.floor(Math.sqrt(radius * radius - dy * dy));
         for (let dx = -reach; dx <= reach; dx++) {
           const nx = x + dx;
-          if (nx >= 0 && nx < w) out[ny * w + nx] = 1;
+          if (nx >= 0 && nx < w && mask[ny * w + nx]) {
+            hit = true;
+            break;
+          }
         }
       }
+      if (hit) out[y * w + x] = 1;
     }
   }
   return out;
@@ -258,10 +284,15 @@ function patchFill(
 ) {
   const img = ctx.getImageData(0, 0, w, h);
   const data = img.data;
+  const bb = maskBBox(mask, w, h);
+  const bx0 = Math.max(0, bb.x0 - 2);
+  const bx1 = Math.min(w - 1, bb.x1 + 2);
+  const by0 = Math.max(0, bb.y0 - 2);
+  const by1 = Math.min(h - 1, bb.y1 + 2);
   const filled = new Uint8Array(w * h);
   const queue: number[] = [];
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
+  for (let y = by0; y <= by1; y++) {
+    for (let x = bx0; x <= bx1; x++) {
       const p = y * w + x;
       if (mask[p]) continue;
       filled[p] = 1;
@@ -301,8 +332,8 @@ function patchFill(
     }
   }
   const radius = 2;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
+  for (let y = by0; y <= by1; y++) {
+    for (let x = bx0; x <= bx1; x++) {
       const p = y * w + x;
       if (!mask[p]) continue;
       let r = 0, g = 0, b = 0, count = 0;
@@ -355,6 +386,20 @@ self.onmessage = async (event: MessageEvent) => {
         Math.floor(d.height * 0.92), d.height - 1);
       const horizonY = findHorizon(disparity, d.width, d.height);
 
+      report({
+        kind: "depth-result",
+        id,
+        depth: { width: d.width, height: d.height, disparity: disparity.buffer },
+        floor: {
+          horizonY,
+          nearDisparity: near,
+          nearMeters: NEAR_METERS,
+          floorCoverage: null,
+          wallCoverage: null,
+          segmented: false,
+        },
+      }, [disparity.buffer]);
+
       report({ kind: "stage", id, stage: "objects" });
 
       const seg = await getSeg();
@@ -387,7 +432,7 @@ self.onmessage = async (event: MessageEvent) => {
               }
               ids[i] = best;
             }
-            objects = extractObjects(ids, sw, sh, seg.labels);
+            objects = extractObjects(ids, sw, sh, seg.labels, horizonY);
             let floor = 0;
             let wall = 0;
             const total = ids.length;
@@ -417,9 +462,8 @@ self.onmessage = async (event: MessageEvent) => {
       }
 
       report({
-        kind: "result",
+        kind: "objects",
         id,
-        depth: { width: d.width, height: d.height, disparity: disparity.buffer },
         floor: {
           horizonY,
           nearDisparity: near,
@@ -436,7 +480,7 @@ self.onmessage = async (event: MessageEvent) => {
           mw: o.mw,
           mh: o.mh,
         })),
-      }, [disparity.buffer, ...objects.map((o) => o.mask.buffer)]);
+      }, objects.map((o) => o.mask.buffer));
       return;
     } catch (err) {
       report({ kind: "error", id, message: String(err).slice(0, 200) });
@@ -462,7 +506,7 @@ self.onmessage = async (event: MessageEvent) => {
           if (small[sy * msg.mw + sx]) full[y * w + x] = 1;
         }
       }
-      const grown = dilate(full, w, h, Math.max(4, Math.round(w * 0.012)));
+      const grown = dilate(full, w, h, Math.min(10, Math.max(4, Math.round(w * 0.012))));
       patchFill(ctx, w, h, grown);
       const blob = await canvas.convertToBlob({ type: "image/jpeg", quality: 0.9 });
       const buf = await blob.arrayBuffer();

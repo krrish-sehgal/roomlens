@@ -105,6 +105,15 @@ export function onScanProgress(cb: ProgressCb): () => void {
   return () => progressCbs.delete(cb);
 }
 
+type ObjectsCb = (scan: SceneScan) => void;
+const objectUpdateCbs = new Set<ObjectsCb>();
+const scanById = new Map<number, SceneScan>();
+
+export function onObjectsUpdate(cb: ObjectsCb): () => void {
+  objectUpdateCbs.add(cb);
+  return () => objectUpdateCbs.delete(cb);
+}
+
 let worker: Worker | null = null;
 let reqId = 0;
 const pending = new Map<
@@ -149,6 +158,44 @@ function getWorker(): Worker {
         progressCbs.forEach((cb) =>
           cb({ stage: msg.stage as ScanProgress["stage"], status: "progress" }),
         );
+        return;
+      }
+      if (msg.kind === "depth-result" && msg.id != null) {
+        const entry = pending.get(msg.id);
+        if (!entry || !msg.depth || !msg.floor) return;
+        pending.delete(msg.id);
+        const scan: SceneScan = {
+          imageWidth: msg.depth.width,
+          imageHeight: msg.depth.height,
+          depth: {
+            width: msg.depth.width,
+            height: msg.depth.height,
+            disparity: new Float32Array(msg.depth.disparity),
+          },
+          floor: msg.floor,
+          objects: [],
+        };
+        scanById.set(msg.id, scan);
+        (entry.resolve as (v: SceneScan) => void)(scan);
+        return;
+      }
+      if (msg.kind === "objects" && msg.id != null) {
+        const base = scanById.get(msg.id);
+        if (!base || !msg.floor) return;
+        const merged: SceneScan = {
+          ...base,
+          floor: msg.floor,
+          objects: (msg.objects ?? []).map((o) => ({
+            id: o.id,
+            label: o.label,
+            bbox: o.bbox,
+            mask: new Uint8Array(o.mask),
+            mw: o.mw,
+            mh: o.mh,
+          })),
+        };
+        scanById.set(msg.id, merged);
+        objectUpdateCbs.forEach((cb) => cb(merged));
         return;
       }
       if (msg.kind === "result" && msg.id != null) {

@@ -243,7 +243,7 @@ export default function RoomPreview({
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
-          className={`block h-auto w-full ${sceneScan && render.response?.mode !== "image" && !showDepth ? "cursor-move" : ""}`}
+          className={`mx-auto block h-auto max-h-[62vh] w-auto object-contain ${sceneScan && render.response?.mode !== "image" && !showDepth ? "cursor-move" : ""}`}
         />
         {(render.loading || scanLoading) && (
           <>

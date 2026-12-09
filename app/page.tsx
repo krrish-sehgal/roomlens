@@ -8,7 +8,7 @@ import RoomEditor from "@/components/room-editor";
 import RoomPreview from "@/components/room-preview";
 import RoomProfile from "@/components/room-profile";
 import { rankProducts } from "@/lib/match";
-import { analyzeScene, depthToCanvas, onScanProgress, removeObjects, type SceneScan } from "@/lib/vision-client";
+import { analyzeScene, depthToCanvas, onObjectsUpdate, onScanProgress, removeObjects, type SceneScan } from "@/lib/vision-client";
 import type {
   AnalyzeResponse,
   PlaceResponse,
@@ -57,6 +57,11 @@ export default function Home() {
   const [editorOpen, setEditorOpen] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [editorNote, setEditorNote] = useState<string | null>(null);
+
+  useEffect(
+    () => onObjectsUpdate((scan) => setSceneScan(scan)),
+    [],
+  );
 
   useEffect(
     () =>
@@ -170,19 +175,28 @@ export default function Home() {
     }
   };
 
+  const [editorError, setEditorError] = useState<string | null>(null);
+
   const removeSelected = async (objects: SceneScan["objects"]) => {
     if (!image || !objects.length) return;
     setRemoving(true);
+    setEditorError(null);
     let current = image;
+    let error: string | null = null;
     for (const obj of objects) {
       try {
         current = await removeObjects(current, [obj]);
         setImage(current);
-      } catch {
+      } catch (err) {
+        error = err instanceof Error ? err.message : String(err);
         break;
       }
     }
     setRemoving(false);
+    if (error) {
+      setEditorError(error);
+      return;
+    }
     setEditorOpen(false);
     const scan = await analyzeScene(current).catch(() => null);
     if (scan) setSceneScan(scan);
@@ -342,13 +356,13 @@ export default function Home() {
           <section className="fade-up mx-auto max-w-2xl">
             <div className="relative overflow-hidden rounded-3xl border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image} alt="Your room" className="w-full" />
+              <img src={image} alt="Your room" className="mx-auto max-h-[62vh] w-auto object-contain" />
               {depthUrl && (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={depthUrl}
                   alt="Depth scan"
-                  className="absolute inset-0 h-full w-full object-cover opacity-80"
+                  className="absolute inset-0 h-full w-full object-contain opacity-80"
                 />
               )}
               <div className="scanline" />
@@ -420,7 +434,7 @@ export default function Home() {
             <div className="space-y-6">
               <div className="fade-up overflow-hidden rounded-3xl border border-line">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image} alt="Your room" className="w-full" />
+                <img src={image} alt="Your room" className="mx-auto max-h-[50vh] w-auto object-contain" />
                 <div className="border-t border-line p-3">
                   <button
                     onClick={async () => {
@@ -479,19 +493,20 @@ export default function Home() {
       </main>
 
       {editorOpen && sceneScan && sceneScan.objects.length > 0 && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"><div className="flex min-h-full items-center justify-center">
           <RoomEditor
             imageDataUrl={image!}
             objects={sceneScan.objects}
             busy={removing}
+            error={editorError}
             onRemove={(objs) => void removeSelected(objs)}
             onClose={() => setEditorOpen(false)}
           />
-        </div>
+        </div></div>
       )}
 
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"><div className="flex min-h-full items-center justify-center">
           <RoomPreview
             key={selected.sku}
             imageDataUrl={image!}
@@ -506,7 +521,7 @@ export default function Home() {
             onMove={(p) => setPlacement(p)}
             onBack={() => setSelected(null)}
           />
-        </div>
+        </div></div>
       )}
     </div>
   );
