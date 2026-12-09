@@ -201,7 +201,7 @@ function extractObjects(
         }
       }
     }
-    if (member.length < 350) continue;
+    if (member.length < 220) continue;
     if (maxB - minT < 12 || maxL - minL < 12) continue;
     const bw = maxL - minL + 1;
     const bh = maxB - minT + 1;
@@ -363,18 +363,33 @@ self.onmessage = async (event: MessageEvent) => {
           const segImage = await rawImage(msg.dataUrl, 640);
           const inputs = await seg.processor(segImage);
           const output = await seg.model(inputs);
-          const ids = await output.logits.argmax({ dim: 1 });
-          const dims = ids.dims;
-          const sh = dims[dims.length - 2] ?? 0;
-          const sw = dims[dims.length - 1] ?? 0;
+          const logits = output.logits;
+          const ldims = logits.dims;
+          const C = ldims[1] ?? 150;
+          const sh = ldims[ldims.length - 2] ?? 0;
+          const sw = ldims[ldims.length - 1] ?? 0;
           if (sw > 1 && sh > 1) {
-            objects = extractObjects(ids.data, sw, sh, seg.labels);
+            const ldata = logits.data as Float32Array;
+            const ids = new Uint16Array(sh * sw);
+            for (let i = 0; i < sh * sw; i++) {
+              let best = 0;
+              let bestV = -Infinity;
+              for (let c = 0; c < C; c++) {
+                const v = ldata[c * sh * sw + i];
+                if (v > bestV) {
+                  bestV = v;
+                  best = c;
+                }
+              }
+              ids[i] = best;
+            }
+            objects = extractObjects(ids, sw, sh, seg.labels);
             let floor = 0;
             let wall = 0;
-            const total = ids.data.length;
+            const total = ids.length;
             for (let i = 0; i < total; i++) {
-              if (ids.data[i] === ADE.floor) floor++;
-              else if (ids.data[i] === ADE.wall) wall++;
+              if (ids[i] === ADE.floor) floor++;
+              else if (ids[i] === ADE.wall) wall++;
             }
             floorCoverage = floor / total;
             wallCoverage = wall / total;
