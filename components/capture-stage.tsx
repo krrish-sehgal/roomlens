@@ -11,6 +11,15 @@ function loadImgElement(src: string): Promise<HTMLImageElement> {
   });
 }
 
+const isHeic = (file: File) =>
+  /image\/hei[cf]/.test(file.type) || /\.hei[cf]$/i.test(file.name);
+
+async function decodeHeic(file: File): Promise<Blob> {
+  const heic2any = (await import("heic2any")).default;
+  const out = await heic2any({ blob: file, toType: "image/jpeg", quality: 0.9 });
+  return Array.isArray(out) ? out[0] : out;
+}
+
 async function toScaledDataUrl(source: Blob | HTMLVideoElement, max = 1600): Promise<string> {
   let drawable: CanvasImageSource;
   let width: number;
@@ -108,12 +117,20 @@ export default function CaptureStage({
   };
 
   const handleFile = async (file: File | undefined | null) => {
-    if (!file || !file.type.startsWith("image/")) return;
+    if (!file || (!file.type.startsWith("image/") && !isHeic(file))) return;
     setErr(null);
     try {
-      onImage(await toScaledDataUrl(file));
+      let blob: Blob = file;
+      if (isHeic(file)) {
+        blob = await decodeHeic(file);
+      }
+      onImage(await toScaledDataUrl(blob));
     } catch (err) {
-      setErr(String(err instanceof Error ? err.message : err));
+      setErr(
+        err instanceof Error && /format can't be read/.test(err.message)
+          ? err.message
+          : "Couldn't read that photo — try converting it to JPG first.",
+      );
     }
   };
 
