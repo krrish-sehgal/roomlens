@@ -337,7 +337,7 @@ def remove(req: RemoveReq):
             mask_img = decode_data_url(mask_png).convert("L")
             mask = np.array(mask_img.resize((W, H), Image.Resampling.NEAREST))
             binary = (mask > 127).astype(np.uint8)
-            binary = cv2.dilate(binary, np.ones((3, 3), np.uint8))
+            binary = cv2.dilate(binary, np.ones((11, 11), np.uint8))
             mask_area = float(binary.mean())
             if mask_area > 0.02:
                 try:
