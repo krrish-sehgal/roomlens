@@ -79,6 +79,41 @@ def get_sam():
     return _state["sam"]
 
 
+def get_sd():
+    if _state.get("sd") is None:
+        from diffusers import StableDiffusionInpaintPipeline
+
+        _state["sd"] = StableDiffusionInpaintPipeline.from_pretrained(
+            "runwayml/stable-diffusion-inpainting",
+            torch_dtype=torch.float16,
+            variant="fp16",
+        ).to(DEVICE)
+    return _state["sd"]
+
+
+def diffusion_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
+    pipe = get_sd()
+    W, H = image.size
+    ratio = W / H
+    if ratio >= 1:
+        w = 768
+        h = max(512, int(round(w / ratio / 64)) * 64)
+    else:
+        h = 768
+        w = max(512, int(round(h * ratio / 64)) * 64)
+    small = image.resize((w, h))
+    mask_img = Image.fromarray((mask * 255).astype(np.uint8)).resize((w, h))
+    out = pipe(
+        prompt="an empty room, clean plain wall and floor, natural light, photorealistic",
+        negative_prompt="furniture, objects, people, text, watermark, blurry, distorted, smeared",
+        image=small,
+        mask_image=mask_img,
+        num_inference_steps=20,
+        guidance_scale=7.5,
+    ).images[0]
+    return out.resize((W, H))
+
+
 def decode_data_url(data_url: str) -> Image.Image:
     _, b64 = data_url.split(",", 1)
     return Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
@@ -245,6 +280,15 @@ def remove(req: RemoveReq):
             mask = np.array(mask_img.resize((W, H), Image.Resampling.NEAREST))
             binary = (mask > 127).astype(np.uint8)
             binary = cv2.dilate(binary, np.ones((7, 7), np.uint8))
+            mask_area = float(binary.mean())
+            if mask_area > 0.02:
+                try:
+                    pil = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+                    out = diffusion_inpaint(pil, binary)
+                    bgr = cv2.cvtColor(np.array(out), cv2.COLOR_RGB2BGR)
+                    continue
+                except Exception:
+                    pass
             bgr = cv2.inpaint(bgr, binary, 6, cv2.INPAINT_TELEA)
         return {"jpeg": jpeg_data_url(bgr)}
 
