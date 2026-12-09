@@ -115,8 +115,8 @@ def diffusion_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
     small = image.resize((w, h))
     mask_img = Image.fromarray((mask * 255).astype(np.uint8)).resize((w, h))
     out = pipe(
-        prompt="an empty room, clean plain wall and floor, natural light, photorealistic",
-        negative_prompt="furniture, objects, people, text, watermark, blurry, distorted, smeared",
+        prompt="an empty room with only empty wall and empty floor, nothing else in the scene, no furniture of any kind",
+        negative_prompt="furniture, sofa, table, chair, bed, objects, items, things, decorations, people, text, watermark, blurry, distorted, smeared",
         image=small,
         mask_image=mask_img,
         num_inference_steps=8,
