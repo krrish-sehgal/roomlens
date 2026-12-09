@@ -110,37 +110,36 @@ def get_sam():
     return _state["sam"]
 
 
-def get_sd():
-    if _state.get("sd") is None:
-        from diffusers import StableDiffusionInpaintPipeline
+def get_lama():
+    if _state.get("lama") is None:
+        import onnxruntime as ort
 
-        _state["sd"] = StableDiffusionInpaintPipeline.from_pretrained(
-            "runwayml/stable-diffusion-inpainting"
-        ).to("cpu")
-    return _state["sd"]
+        _state["lama"] = ort.InferenceSession(
+            "weights/lama_fp32.onnx", providers=["CPUExecutionProvider"]
+        )
+    return _state["lama"]
+
+
+def lama_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
+    sess = get_lama()
+    W, H = image.size
+    size = 512
+    img = np.array(image.resize((size, size))).astype(np.float32) / 255.0
+    m = np.array(
+        Image.fromarray((mask * 255).astype(np.uint8)).resize(
+            (size, size), Image.Resampling.NEAREST
+        )
+    )
+    m = (m > 127).astype(np.float32)
+    img_t = torch.from_numpy(img).permute(2, 0, 1).unsqueeze(0).numpy()
+    mask_t = m[None, None, :, :].astype(np.float32)
+    out = sess.run(None, {"image": img_t, "mask": mask_t})[0]
+    out = np.clip(out[0].transpose(1, 2, 0), 0, 255).astype(np.uint8)
+    return Image.fromarray(out).resize((W, H))
 
 
 def diffusion_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
-    pipe = get_sd()
-    W, H = image.size
-    ratio = W / H
-    if ratio >= 1:
-        w = 512
-        h = max(384, int(round(w / ratio / 64)) * 64)
-    else:
-        h = 512
-        w = max(384, int(round(h * ratio / 64)) * 64)
-    small = image.resize((w, h))
-    mask_img = Image.fromarray((mask * 255).astype(np.uint8)).resize((w, h))
-    out = pipe(
-        prompt="an empty room with only empty wall and empty floor, nothing else in the scene, no furniture of any kind",
-        negative_prompt="furniture, sofa, table, chair, bed, objects, items, things, decorations, people, text, watermark, blurry, distorted, smeared",
-        image=small,
-        mask_image=mask_img,
-        num_inference_steps=8,
-        guidance_scale=7.5,
-    ).images[0]
-    return out.resize((W, H))
+    return lama_inpaint(image, mask)
 
 
 def decode_data_url(data_url: str) -> Image.Image:
