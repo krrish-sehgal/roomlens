@@ -1,0 +1,255 @@
+import base64
+import io
+import re
+import threading
+
+import cv2
+import numpy as np
+import torch
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from PIL import Image
+from pydantic import BaseModel
+from transformers import (
+    SegformerForSemanticSegmentation,
+    SegformerImageProcessor,
+    pipeline,
+)
+
+from sam2.build_sam import build_sam2
+from sam2.sam2_image_predictor import SAM2ImagePredictor
+
+DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
+FURNITURE_RE = re.compile(
+    r"sofa|couch|chair|table|bed\b|lamp|television|tv|monitor|cabinet|shelf|bookcase|stool|ottoman|dresser|chest|drawer|plant|flower|rug|carpet|desk|bench",
+    re.I,
+)
+EXCLUDE_RE = re.compile(
+    r"floor|wall|ceiling|sky|curtain|window|door|painting|wardrobe|closet", re.I
+)
+NEAR_METERS = 1.4
+
+app = FastAPI(title="Stanza Vision Service")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+_lock = threading.Lock()
+_state = {
+    "depth": None,
+    "seg_model": None,
+    "seg_processor": None,
+    "sam": None,
+}
+
+
+def get_depth():
+    if _state["depth"] is None:
+        _state["depth"] = pipeline(
+            "depth-estimation",
+            model="depth-anything/Depth-Anything-V2-Small-hf",
+            device=DEVICE,
+        )
+    return _state["depth"]
+
+
+def get_seg():
+    if _state["seg_model"] is None:
+        _state["seg_processor"] = SegformerImageProcessor.from_pretrained(
+            "nvidia/segformer-b3-finetuned-ade-512-512"
+        )
+        _state["seg_model"] = SegformerForSemanticSegmentation.from_pretrained(
+            "nvidia/segformer-b3-finetuned-ade-512-512"
+        ).to(DEVICE)
+        _state["seg_model"].eval()
+    return _state["seg_model"], _state["seg_processor"]
+
+
+def get_sam():
+    if _state["sam"] is None:
+        sam = build_sam2(
+            "configs/sam2/sam2_hiera_t.yaml",
+            "weights/sam2_hiera_tiny.pt",
+            device=DEVICE,
+        )
+        _state["sam"] = SAM2ImagePredictor(sam)
+    return _state["sam"]
+
+
+def decode_data_url(data_url: str) -> Image.Image:
+    _, b64 = data_url.split(",", 1)
+    return Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+
+
+def png_data_url(arr: np.ndarray) -> str:
+    img = Image.fromarray(arr.astype(np.uint8))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def jpeg_data_url(arr_bgr: np.ndarray) -> str:
+    ok, buf = cv2.imencode(".jpg", arr_bgr, [cv2.IMWRITE_JPEG_QUALITY, 90])
+    return "data:image/jpeg;base64," + base64.b64encode(buf.tobytes()).decode()
+
+
+class ImageReq(BaseModel):
+    image: str
+
+
+class RemoveReq(BaseModel):
+    image: str
+    objects: list[dict]
+
+
+def floor_stats(disp: np.ndarray) -> dict:
+    h, w = disp.shape
+    means = disp[:, int(w * 0.15) : int(w * 0.85) : 4].mean(axis=1)
+    best_y, best_drop = int(h * 0.55), 0.0
+    for y in range(int(h * 0.3), int(h * 0.82)):
+        drop = means[y] - means[max(0, y - 4)]
+        if drop > best_drop:
+            best_drop, best_y = drop, y
+    near = float(np.median(disp[int(h * 0.92) :, int(w * 0.2) : int(w * 0.8)]))
+    return {
+        "horizonY": best_y / h,
+        "nearDisparity": near,
+        "nearMeters": NEAR_METERS,
+        "floorCoverage": None,
+        "wallCoverage": None,
+        "segmented": False,
+    }
+
+
+@app.get("/health")
+def health():
+    return {"device": DEVICE, "models_loaded": {k: v is not None for k, v in _state.items()}}
+
+
+@app.post("/depth")
+def depth(req: ImageReq):
+    with _lock:
+        image = decode_data_url(req.image)
+        if max(image.size) > 768:
+            image.thumbnail((768, 768))
+        out = get_depth()(image)
+        pred = out["predicted_depth"]
+        if isinstance(pred, torch.Tensor):
+            pred = pred.detach().cpu().numpy()
+        disp = np.asarray(pred, dtype=np.float32)
+        mn, mx = float(disp.min()), float(disp.max())
+        disp = (disp - mn) / max(mx - mn, 1e-6)
+        h, w = disp.shape
+        return {
+            "width": w,
+            "height": h,
+            "depthPng": png_data_url((disp * 255).astype(np.uint8)),
+            "floor": floor_stats(disp),
+        }
+
+
+@app.post("/objects")
+def objects(req: ImageReq):
+    with _lock:
+        image = decode_data_url(req.image)
+        if max(image.size) > 1024:
+            image.thumbnail((1024, 1024))
+        W, H = image.size
+
+        seg_model, seg_processor = get_seg()
+        inputs = seg_processor(images=image, return_tensors="pt").to(DEVICE)
+        with torch.no_grad():
+            logits = seg_model(**inputs).logits
+        ids = logits.argmax(dim=1)[0].detach().cpu().numpy().astype(np.int32)
+        labels = seg_model.config.id2label
+        sh, sw = ids.shape
+
+        floor_cov = float((ids == 3).mean())
+        wall_cov = float((ids == 0).mean())
+
+        furniture = np.zeros((sh, sw), dtype=np.uint8)
+        label_of = np.full((sh, sw), -1, dtype=np.int32)
+        for cid, name in labels.items():
+            if FURNITURE_RE.search(name) and not EXCLUDE_RE.search(name):
+                furniture[ids == cid] = 1
+                label_of[ids == cid] = cid
+
+        candidates = []
+        for cid in np.unique(label_of[label_of >= 0]):
+            mask = (label_of == cid).astype(np.uint8)
+            n, _, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+            for i in range(1, n):
+                x, y, bw, bh, area = stats[i]
+                if area < 180 or bw < 8 or bh < 8:
+                    continue
+                if area / (bw * bh) < 0.18:
+                    continue
+                candidates.append((int(cid), int(x), int(y), int(bw), int(bh), int(area)))
+        candidates.sort(key=lambda c: -c[5])
+        candidates = candidates[:10]
+
+        predictor = get_sam()
+        predictor.set_image(np.array(image))
+
+        out_objects = []
+        for idx, (cid, x, y, bw, bh, area) in enumerate(candidates):
+            x0 = int(x / sw * W)
+            y0 = int(y / sh * H)
+            x1 = int((x + bw) / sw * W)
+            y1 = int((y + bh) / sh * H)
+            box = np.array([x0, y0, x1, y1])
+            try:
+                masks, scores, _ = predictor.predict(box=box, multimask_output=True)
+                best = int(np.argmax(scores))
+                mask = masks[best].astype(np.uint8)
+            except Exception:
+                mask = np.zeros((H, W), dtype=np.uint8)
+                mask[y0:y1, x0:x1] = 1
+            label = labels[cid].split(";")[0].split(",")[0]
+            out_objects.append({
+                "id": idx,
+                "label": label,
+                "bbox": {
+                    "x": x0 / W,
+                    "y": y0 / H,
+                    "w": (x1 - x0) / W,
+                    "h": (y1 - y0) / H,
+                },
+                "maskPng": png_data_url(mask * 255),
+            })
+
+        return {
+            "objects": out_objects,
+            "floor": {
+                "floorCoverage": floor_cov,
+                "wallCoverage": wall_cov,
+                "segmented": True,
+            },
+        }
+
+
+@app.post("/remove")
+def remove(req: RemoveReq):
+    with _lock:
+        image = decode_data_url(req.image)
+        W, H = image.size
+        bgr = cv2.cvtColor(np.array(image), cv2.COLOR_RGB2BGR)
+        for obj in req.objects:
+            mask_png = obj.get("maskPng", "")
+            if not mask_png:
+                continue
+            mask_img = decode_data_url(mask_png).convert("L")
+            mask = np.array(mask_img.resize((W, H), Image.Resampling.NEAREST))
+            binary = (mask > 127).astype(np.uint8)
+            binary = cv2.dilate(binary, np.ones((7, 7), np.uint8))
+            bgr = cv2.inpaint(bgr, binary, 6, cv2.INPAINT_TELEA)
+        return {"jpeg": jpeg_data_url(bgr)}
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=5055, log_level="info")

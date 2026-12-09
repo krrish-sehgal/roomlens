@@ -192,14 +192,11 @@ export default function Home() {
     setEditorError(null);
     let current = image;
     let error: string | null = null;
-    for (const obj of objects) {
-      try {
-        current = await removeObjects(current, [obj]);
-        setImage(current);
-      } catch (err) {
-        error = err instanceof Error ? err.message : String(err);
-        break;
-      }
+    try {
+      current = await removeObjects(current, objects);
+      setImage(current);
+    } catch (err) {
+      error = err instanceof Error ? err.message : String(err);
     }
     setRemoving(false);
     if (error) {

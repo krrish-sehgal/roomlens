@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# model weights + python artifacts
+services/vision/weights/
+services/vision/__pycache__/
