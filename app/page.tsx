@@ -8,7 +8,7 @@ import RoomEditor from "@/components/room-editor";
 import RoomPreview from "@/components/room-preview";
 import RoomProfile from "@/components/room-profile";
 import { rankProducts } from "@/lib/match";
-import { analyzeObjects, analyzeScene, depthToCanvas, onObjectsUpdate, onScanProgress, removeObjects, VISION_API, type SceneScan } from "@/lib/vision-client";
+import { analyzeObjects, analyzeScene, depthToCanvas, onObjectsUpdate, onScanProgress, removeByPrompt, removeObjects, VISION_API, type SceneScan } from "@/lib/vision-client";
 import type {
   AnalyzeResponse,
   PlaceResponse,
@@ -58,6 +58,8 @@ export default function Home() {
   const [removing, setRemoving] = useState(false);
   const [editorNote, setEditorNote] = useState<string | null>(null);
   const [clearing, setClearing] = useState(false);
+  const [removePrompt, setRemovePrompt] = useState("");
+  const [promptRemoving, setPromptRemoving] = useState(false);
   const [history, setHistory] = useState<{ image: string; scan: SceneScan | null }[]>([]);
   const pendingEditorOpen = useRef(false);
 
@@ -226,6 +228,26 @@ export default function Home() {
     if (scan) setSceneScan(scan);
   };
 
+  const removeThingByPrompt = async () => {
+    const thing = removePrompt.trim();
+    if (!image || !thing || promptRemoving) return;
+    pushHistory();
+    setPromptRemoving(true);
+    setEditorNote(null);
+    let error: string | null = null;
+    try {
+      const out = await removeByPrompt(image, thing);
+      setImage(out);
+      setRemovePrompt("");
+      const scan = await analyzeScene(out).catch(() => null);
+      if (scan) setSceneScan(scan);
+    } catch (err) {
+      error = err instanceof Error ? err.message : String(err);
+    }
+    setPromptRemoving(false);
+    if (error) setEditorNote(`Removal failed — ${error}`);
+  };
+
   const reset = () => {
     setStage("capture");
     setImage(null);
@@ -319,6 +341,12 @@ export default function Home() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <a
+            href="/place"
+            className="rounded-full border border-line px-4 py-1.5 text-xs text-muted transition hover:text-foreground"
+          >
+            Place a product
+          </a>
           {result && providerChip}
           {stage === "results" && (
             <button
@@ -468,6 +496,24 @@ export default function Home() {
                       ↩ Undo last edit
                     </button>
                   )}
+                  <div className="mb-2 flex gap-2">
+                    <input
+                      value={removePrompt}
+                      onChange={(e) => setRemovePrompt(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") void removeThingByPrompt();
+                      }}
+                      placeholder="Remove what? e.g. bed"
+                      className="flex-1 rounded-xl border border-line bg-panel-2 px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
+                    />
+                    <button
+                      onClick={() => void removeThingByPrompt()}
+                      disabled={promptRemoving || !removePrompt.trim()}
+                      className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-background transition hover:brightness-110 disabled:opacity-50"
+                    >
+                      {promptRemoving ? "Removing…" : "Remove"}
+                    </button>
+                  </div>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                   <button
                     onClick={async () => {

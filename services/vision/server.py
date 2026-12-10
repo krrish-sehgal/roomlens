@@ -9,6 +9,7 @@ import types
 
 import cv2
 import numpy as np
+import requests
 import torch
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -22,6 +23,33 @@ from transformers import (
 
 from sam2.build_sam import build_sam2
 from sam2.sam2_image_predictor import SAM2ImagePredictor
+
+
+def _load_env_local():
+    from pathlib import Path
+
+    here = Path(__file__).resolve().parent
+    for candidate in (here / ".env.local", here.parent.parent / ".env.local"):
+        path = candidate.resolve()
+        if not path.exists():
+            continue
+        for raw in path.read_text().splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key:
+                os.environ.setdefault(key, value)
+
+
+_load_env_local()
+GEMINI_IMAGE_MODEL = os.environ.get("GEMINI_RENDER_MODEL", "gemini-3.1-flash-lite-image")
+GEMINI_IMAGE_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/models/"
+    f"{GEMINI_IMAGE_MODEL}:generateContent"
+)
 
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
 FURNITURE_RE = re.compile(
@@ -286,6 +314,11 @@ class RemoveReq(BaseModel):
     objects: list[dict]
 
 
+class PromptRemoveReq(BaseModel):
+    image: str
+    prompt: str
+
+
 def floor_stats(disp: np.ndarray) -> dict:
     h, w = disp.shape
     means = disp[:, int(w * 0.15) : int(w * 0.85) : 4].mean(axis=1)
@@ -546,6 +579,71 @@ def remove(req: RemoveReq):
 
 
 STRUCTURAL_IDS = {0, 1, 2, 3, 5, 8, 14}
+
+
+def gemini_remove_prompt(image: Image.Image, prompt: str) -> Image.Image:
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+
+    buf = io.BytesIO()
+    image.convert("RGB").save(buf, format="PNG")
+    instruction = (
+        f"Edit this photo of a room. Completely remove the {prompt} — every part "
+        f"of it: legs, edges, cushion, and its shadow — and naturally reconstruct "
+        f"the wall and floor behind it as if it was never there. The {prompt} may "
+        f"be larger than any obvious outline; remove the whole object regardless. "
+        f"Keep everything else in the photo exactly unchanged. Do not add anything new."
+    )
+    response = requests.post(
+        GEMINI_IMAGE_URL,
+        headers={"content-type": "application/json", "x-goog-api-key": api_key},
+        json={
+            "contents": [
+                {
+                    "parts": [
+                        {"text": instruction},
+                        {
+                            "inlineData": {
+                                "mimeType": "image/png",
+                                "data": base64.b64encode(buf.getvalue()).decode(),
+                            }
+                        },
+                    ]
+                }
+            ],
+            "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]},
+        },
+        timeout=180,
+    )
+    if not response.ok:
+        raise HTTPException(
+            status_code=502, detail=f"Gemini API {response.status_code}: {response.text[:300]}"
+        )
+    try:
+        result = response.json()
+    except ValueError as exc:
+        raise HTTPException(status_code=502, detail=f"Gemini invalid JSON: {response.text[:300]}") from exc
+
+    for candidate in result.get("candidates", []):
+        for part in candidate.get("content", {}).get("parts", []):
+            inline = part.get("inlineData") or part.get("inline_data") or {}
+            data = inline.get("data")
+            if data:
+                output = Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
+                if output.size != image.size:
+                    output = output.resize(image.size, Image.Resampling.LANCZOS)
+                return output
+    detail = result.get("promptFeedback") or result.get("error") or result
+    raise HTTPException(status_code=502, detail=f"Gemini returned no image: {detail}")
+
+
+@app.post("/remove-prompt")
+def remove_prompt(req: PromptRemoveReq):
+    with _lock:
+        image = decode_data_url(req.image)
+        out = gemini_remove_prompt(image, req.prompt.strip())
+        return {"jpeg": jpeg_data_url(cv2.cvtColor(np.array(out), cv2.COLOR_RGB2BGR))}
 
 
 @app.post("/clear-room")

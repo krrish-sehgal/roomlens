@@ -182,7 +182,7 @@ export async function analyzeObjects(dataUrl: string): Promise<void> {
   const d = await post<{
     objects: { id: number; label: string; bbox: SceneObject["bbox"]; maskPng: string }[];
     floor: { floorCoverage: number | null; wallCoverage: number | null; segmented: boolean };
-  }>("/objects", { image: dataUrl });
+  }>("/objects-sam3", { image: dataUrl });
   const objects: SceneObject[] = [];
   for (const o of d.objects) {
     const { data, width, height } = await decodeGrayscale(o.maskPng);
@@ -224,6 +224,14 @@ export async function removeObjects(
   const d = await post<{ jpeg: string }>("/remove", {
     image: dataUrl,
     objects: payload,
+  });
+  return d.jpeg;
+}
+
+export async function removeByPrompt(dataUrl: string, prompt: string): Promise<string> {
+  const d = await post<{ jpeg: string }>("/remove-prompt", {
+    image: dataUrl,
+    prompt,
   });
   return d.jpeg;
 }
