@@ -37,7 +37,7 @@ export function s3Config() {
 
 export function s3Configured(): boolean {
   const c = s3Config();
-  return Boolean(c.bucket && c.accessKeyId && c.secretAccessKey);
+  return Boolean(c.bucket);
 }
 
 let cachedClient: S3Client | null = null;
@@ -45,13 +45,20 @@ let cachedClient: S3Client | null = null;
 function client(): S3Client {
   if (cachedClient) return cachedClient;
   const c = s3Config();
+  const hasEnvKeys = Boolean(c.accessKeyId && c.secretAccessKey);
   cachedClient = new S3Client({
     region: c.region,
     ...(c.endpoint ? { endpoint: c.endpoint, forcePathStyle: true } : {}),
-    credentials: {
-      accessKeyId: c.accessKeyId ?? "",
-      secretAccessKey: c.secretAccessKey ?? "",
-    },
+    // With no explicit keys, the SDK uses the standard chain — shared config
+    // profiles (~/.aws, i.e. `aws configure`/SSO), env vars, or an IAM role.
+    ...(hasEnvKeys
+      ? {
+          credentials: {
+            accessKeyId: c.accessKeyId as string,
+            secretAccessKey: c.secretAccessKey as string,
+          },
+        }
+      : {}),
   });
   return cachedClient;
 }

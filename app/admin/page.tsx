@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type ApiModel = {
@@ -213,12 +214,12 @@ export default function AdminPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <a
-            href="/place"
+          <Link
+            href="/"
             className="rounded-full border border-line px-4 py-1.5 text-xs text-muted transition hover:text-foreground"
           >
             Open studio
-          </a>
+          </Link>
           <button
             onClick={() => void load()}
             className="rounded-full border border-line px-4 py-1.5 text-xs text-muted transition hover:text-foreground"

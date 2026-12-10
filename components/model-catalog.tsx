@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { CatalogModel } from "@/lib/catalog-client";
 
 function CubeIcon() {
@@ -31,12 +32,12 @@ export default function ModelCatalog({
           Catalogue
         </span>
         <span className="h-px flex-1 bg-line" />
-        <a
+        <Link
           href="/admin"
           className="text-xs text-muted transition hover:text-accent"
         >
           + Manage models
-        </a>
+        </Link>
       </div>
 
       <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1">
@@ -81,9 +82,9 @@ export default function ModelCatalog({
       {!configured && !loading && (
         <p className="mt-2 text-[11px] text-muted">
           S3 not connected — showing the built-in model.{" "}
-          <a href="/admin" className="text-accent hover:underline">
+          <Link href="/admin" className="text-accent hover:underline">
             Connect S3
-          </a>{" "}
+          </Link>{" "}
           to add your own GLBs.
         </p>
       )}
