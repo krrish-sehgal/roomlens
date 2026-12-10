@@ -7,24 +7,25 @@ import {
   depthMetersAt,
   depthToCanvas,
   focalPx,
+  removeByPrompt,
   rowOcclusionDisparity,
   sampleDisparity,
   type SceneScan,
 } from "@/lib/vision-client";
 import type { LampRenderer } from "@/lib/lamp3d";
+import {
+  BUILTIN_MODEL,
+  fetchCatalog,
+  productDims,
+  type CatalogModel,
+} from "@/lib/catalog-client";
+import ModelCatalog from "@/components/model-catalog";
 
-const PRODUCT_IMAGE = "/products/lamp.png";
-const PRODUCT = {
-  name: "Ceramic Table Lamp",
-  material: "Glazed ceramic",
-  widthCm: 15,
-  depthCm: 15,
-  heightCm: 32,
-};
-
+const BUILTIN_CUTOUT = "/products/lamp.png";
 const NEAR_METERS = 1.4;
 
 type Placement = { x: number; y: number };
+type HistoryEntry = { image: string; scan: SceneScan | null };
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -48,6 +49,13 @@ export default function ProductPlacer() {
   const [hasImage, setHasImage] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [roomDataUrl, setRoomDataUrl] = useState<string | null>(null);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+
+  const [removePrompt, setRemovePrompt] = useState("");
+  const [promptRemoving, setPromptRemoving] = useState(false);
+  const [editNote, setEditNote] = useState<string | null>(null);
+
   const [placement, setPlacement] = useState<Placement>({ x: 0.5, y: 0.82 });
   const [width01, setWidth01] = useState(0.16);
   const [nudge, setNudge] = useState(1);
@@ -62,43 +70,80 @@ export default function ProductPlacer() {
   const [showDepth, setShowDepth] = useState(false);
   const [placedMeters, setPlacedMeters] = useState<number | null>(null);
 
-  const [rendererReady, setRendererReady] = useState(false);
+  const [models, setModels] = useState<CatalogModel[]>([BUILTIN_MODEL]);
+  const [selectedKey, setSelectedKey] = useState<string>(BUILTIN_MODEL.key);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogConfigured, setCatalogConfigured] = useState(false);
+
+  const [readyKey, setReadyKey] = useState<string | null>(null);
   const [rendererVersion, setRendererVersion] = useState(0);
   const [usedModel, setUsedModel] = useState(false);
   const [use3D, setUse3D] = useState(true);
   const [yaw, setYaw] = useState(0);
   const [spriteImg, setSpriteImg] = useState<HTMLImageElement | null>(null);
-  const [glbName, setGlbName] = useState<string | null>(null);
+
+  const activeModel =
+    models.find((m) => m.key === selectedKey) ?? BUILTIN_MODEL;
+  const dims = productDims(activeModel);
+  const heightM = dims.heightCm / 100;
+  const rendererReady = readyKey === activeModel.key;
 
   useEffect(() => {
-    void loadImage(PRODUCT_IMAGE)
+    void loadImage(BUILTIN_CUTOUT)
       .then((img) => {
         productRef.current = img;
         setReady((v) => v + 1);
       })
-      .catch(() => setError("Couldn't load the lamp image. Refresh the page."));
+      .catch(() => null);
   }, []);
 
   useEffect(() => {
     let cancelled = false;
+    void fetchCatalog().then(({ configured, models: list }) => {
+      if (cancelled) return;
+      setCatalogConfigured(configured);
+      setModels([BUILTIN_MODEL, ...list]);
+      setCatalogLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const key = activeModel.key;
     void import("@/lib/lamp3d")
-      .then((m) => m.createLampRenderer())
+      .then((m) => m.createLampRenderer(activeModel.url, heightM))
       .then((r) => {
-        if (cancelled || rendererRef.current) {
+        if (cancelled) {
           r.dispose();
           return;
         }
+        rendererRef.current?.dispose();
         rendererRef.current = r;
         setUsedModel(r.usedModel);
-        setRendererReady(true);
+        setSpriteImg(null);
+        setReadyKey(key);
+        setRendererVersion((v) => v + 1);
+        if (!activeModel.builtin) setUse3D(true);
+        if (!activeModel.builtin && !r.usedModel) {
+          setEditNote("Couldn't load that model — check the S3 CORS settings.");
+        }
       })
       .catch(() => null);
     return () => {
       cancelled = true;
+    };
+  }, [activeModel.url, activeModel.builtin, activeModel.key, heightM]);
+
+  useEffect(
+    () => () => {
       rendererRef.current?.dispose();
       rendererRef.current = null;
-    };
-  }, []);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!use3D || !rendererReady) return;
@@ -107,13 +152,12 @@ export default function ProductPlacer() {
     let cancelled = false;
     const img = new Image();
     img.onload = () => {
-      if (cancelled) return;
-      setSpriteImg(img);
+      if (!cancelled) setSpriteImg(img);
     };
     try {
       img.src = r.renderSprite(yaw);
     } catch {
-      /* render failed; keep whatever sprite/fallback we have */
+      /* keep previous sprite */
     }
     return () => {
       cancelled = true;
@@ -122,7 +166,7 @@ export default function ProductPlacer() {
 
   const computeGeom = useCallback(
     (W: number, H: number) => {
-      const product = (use3D ? spriteImg : null) ?? productRef.current;
+      const product = use3D && spriteImg ? spriteImg : productRef.current;
       const aspect =
         product?.naturalWidth && product?.naturalHeight
           ? product.naturalWidth / product.naturalHeight
@@ -133,22 +177,22 @@ export default function ProductPlacer() {
         const d = sampleDisparity(scan.depth, placement.x, placement.y);
         if (d > 0.01) {
           meters = depthMetersAt(scan.floor.nearDisparity, d);
-          widthPx = (focalPx(W) * (PRODUCT.widthCm / 100)) / meters * nudge;
+          widthPx = (focalPx(W) * (dims.widthCm / 100)) / meters * nudge;
         }
       }
-      widthPx = clamp(widthPx, W * 0.03, W * 0.9);
+      widthPx = clamp(widthPx, W * 0.03, W * 0.95);
       const heightPx = widthPx / aspect;
       const cx = placement.x * W;
       const baseY = clamp(placement.y * H, heightPx, H);
       return { widthPx, heightPx, cx, baseY, meters, aspect };
     },
-    [placement, width01, nudge, depthAware, scan, use3D, spriteImg],
+    [placement, width01, nudge, depthAware, scan, use3D, spriteImg, dims.widthCm],
   );
 
   const paint = useCallback(
     (ctx: CanvasRenderingContext2D, W: number, H: number, showHandles: boolean) => {
-      const product = (use3D ? spriteImg : null) ?? productRef.current;
-      if (!product) return;
+      const product =
+        use3D && spriteImg ? spriteImg : activeModel.builtin ? productRef.current : null;
 
       if (showDepth && scan) {
         const dImg = depthToCanvas(scan.depth);
@@ -158,6 +202,8 @@ export default function ProductPlacer() {
         ctx.restore();
         return;
       }
+
+      if (!product) return;
 
       const { widthPx, heightPx, cx, baseY, meters } = computeGeom(W, H);
       if (meters !== null) setPlacedMeters(Math.round(meters * 10) / 10);
@@ -191,7 +237,7 @@ export default function ProductPlacer() {
         for (let ry = 0; ry < off.height; ry += rowStep) {
           const t = (off.height - ry) / off.height;
           const rowY01 = (baseY - t * heightPx) / H;
-          const rowDepthM = meters + t * (PRODUCT.depthCm / 100) * 0.8;
+          const rowDepthM = meters + t * (dims.widthCm / 100) * 0.8;
           const dProd = (near * NEAR_METERS) / Math.max(rowDepthM, 1e-3);
           const sceneD = rowOcclusionDisparity(scan.depth, placement.x, w01, rowY01);
           if (sceneD > dProd * 1.12) octx.clearRect(0, ry, off.width, rowStep);
@@ -214,7 +260,7 @@ export default function ProductPlacer() {
         ctx.restore();
       }
     },
-    [computeGeom, flip, shadow, depthAware, scan, showDepth, placement.x, use3D, spriteImg],
+    [computeGeom, flip, shadow, depthAware, scan, showDepth, placement.x, use3D, spriteImg, activeModel.builtin, dims.widthCm],
   );
 
   const draw = useCallback(() => {
@@ -243,15 +289,33 @@ export default function ProductPlacer() {
     draw();
   }, [draw]);
 
+  const applyEdited = useCallback(async (dataUrl: string, scanToSet?: SceneScan | null) => {
+    const img = await loadImage(dataUrl);
+    roomRef.current = img;
+    setRoomDataUrl(dataUrl);
+    setReady((v) => v + 1);
+    if (scanToSet !== undefined) {
+      setScan(scanToSet);
+      return;
+    }
+    setScanning(true);
+    const s = await analyzeScene(dataUrl).catch(() => null);
+    if (s) setScan(s);
+    setScanning(false);
+  }, []);
+
   const onUpload = async (file: File | undefined) => {
     if (!file) return;
     setError(null);
+    setEditNote(null);
     try {
       const dataUrl = await prepareImageFile(file);
       const img = await loadImage(dataUrl);
       roomRef.current = img;
+      setRoomDataUrl(dataUrl);
       setFileName(file.name);
       setHasImage(true);
+      setHistory([]);
       setScan(null);
       setPlacedMeters(null);
       setReady((v) => v + 1);
@@ -262,41 +326,34 @@ export default function ProductPlacer() {
         .finally(() => setScanning(false));
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Couldn't open that image. Try a JPG or PNG.",
+        err instanceof Error ? err.message : "Couldn't open that image. Try a JPG or PNG.",
       );
     }
   };
 
-  const onUploadGlb = async (file: File | undefined) => {
-    if (!file) return;
-    if (!/\.(glb|gltf)$/i.test(file.name)) {
-      setError("Please choose a .glb (or .gltf) model file.");
-      return;
-    }
-    setError(null);
-    const url = URL.createObjectURL(file);
+  const removeThing = async () => {
+    const thing = removePrompt.trim();
+    if (!roomDataUrl || !thing || promptRemoving) return;
+    const prev: HistoryEntry = { image: roomDataUrl, scan };
+    setPromptRemoving(true);
+    setEditNote(null);
     try {
-      const m = await import("@/lib/lamp3d");
-      const r = await m.createLampRenderer(url);
-      if (!r.usedModel) {
-        r.dispose();
-        setError("Couldn't read that model — using the placeholder instead.");
-        return;
-      }
-      rendererRef.current?.dispose();
-      rendererRef.current = r;
-      setUsedModel(true);
-      setRendererReady(true);
-      setUse3D(true);
-      setGlbName(file.name);
-      setRendererVersion((v) => v + 1);
-    } catch {
-      setError("Couldn't load that .glb file. Try exporting it again.");
+      const out = await removeByPrompt(roomDataUrl, thing);
+      setHistory((h) => [...h.slice(-9), prev]);
+      setRemovePrompt("");
+      await applyEdited(out);
+    } catch (err) {
+      setEditNote(`Removal failed — ${err instanceof Error ? err.message : String(err)}`);
     } finally {
-      URL.revokeObjectURL(url);
+      setPromptRemoving(false);
     }
+  };
+
+  const undo = async () => {
+    if (!history.length) return;
+    const prev = history[history.length - 1];
+    setHistory((h) => h.slice(0, -1));
+    await applyEdited(prev.image, prev.scan);
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -353,9 +410,9 @@ export default function ProductPlacer() {
       if (!roomRef.current) return;
       e.preventDefault();
       if (depthAware && scan) {
-        setNudge((n) => clamp(n * (1 - e.deltaY * 0.0012), 0.6, 1.5));
+        setNudge((n) => clamp(n * (1 - e.deltaY * 0.0012), 0.4, 2));
       } else {
-        setWidth01((w) => clamp(w * (1 - e.deltaY * 0.0012), 0.04, 0.9));
+        setWidth01((w) => clamp(w * (1 - e.deltaY * 0.0012), 0.04, 0.95));
       }
     };
     canvas.addEventListener("wheel", onWheel, { passive: false });
@@ -378,13 +435,14 @@ export default function ProductPlacer() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "stanza-lamp-placement.png";
+      a.download = "stanza-placement.png";
       a.click();
       URL.revokeObjectURL(url);
     }, "image/png");
   };
 
   const depthAvailable = !!scan && scan.floor.nearDisparity > 0.01;
+  const spriteLoading = hasImage && use3D && !spriteImg && !activeModel.builtin;
 
   return (
     <div className="w-full">
@@ -393,6 +451,7 @@ export default function ProductPlacer() {
           {error}
         </div>
       )}
+
       <div className="relative overflow-hidden rounded-3xl border border-line bg-panel">
         <canvas
           ref={canvasRef}
@@ -401,7 +460,7 @@ export default function ProductPlacer() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onPointerLeave={() => setHover(false)}
-          className={`mx-auto block h-auto max-h-[66vh] w-auto touch-none object-contain ${
+          className={`mx-auto block h-auto max-h-[64vh] w-auto touch-none object-contain ${
             hasImage && !showDepth
               ? hover || dragging
                 ? "cursor-grabbing"
@@ -422,8 +481,8 @@ export default function ProductPlacer() {
             </span>
             <span className="font-display text-lg">Drop in your room photo</span>
             <span className="max-w-sm text-sm text-muted">
-              A picture of your desk, shelf or floor. Depth is estimated on-device so the lamp
-              scales to its spot — then drag, resize and download.
+              Upload a desk, shelf or floor shot. Remove clutter with a prompt, then
+              drop any 3D model into the space.
             </span>
             <input
               type="file"
@@ -436,7 +495,7 @@ export default function ProductPlacer() {
 
         {hasImage && (
           <>
-            <div className="absolute right-4 top-4 flex flex-wrap items-center justify-end gap-2">
+            <div className="absolute right-3 top-3 flex flex-wrap items-center justify-end gap-2">
               <label className="cursor-pointer rounded-full border border-line bg-background/70 px-4 py-1.5 text-xs backdrop-blur transition hover:border-accent">
                 Change photo
                 <input
@@ -451,7 +510,7 @@ export default function ProductPlacer() {
                   onClick={() => setShowDepth((s) => !s)}
                   className="rounded-full border border-line bg-background/70 px-4 py-1.5 text-xs backdrop-blur transition hover:border-accent"
                 >
-                  {showDepth ? "Exit depth view" : "Depth view"}
+                  {showDepth ? "Exit depth" : "Depth view"}
                 </button>
               )}
               <span className="rounded-full bg-accent-soft px-4 py-1.5 text-xs text-accent">
@@ -469,20 +528,68 @@ export default function ProductPlacer() {
                 </div>
               </>
             )}
+
+            {spriteLoading && !scanning && (
+              <div className="absolute inset-x-0 bottom-4 flex justify-center">
+                <span className="rounded-full bg-panel px-5 py-2 text-sm text-muted">
+                  Preparing 3D model…
+                </span>
+              </div>
+            )}
           </>
         )}
       </div>
 
       {hasImage && (
         <>
-          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted">
+          <div className="mt-3 rounded-2xl border border-line bg-panel p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                value={removePrompt}
+                onChange={(e) => setRemovePrompt(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") void removeThing();
+                }}
+                placeholder="Remove what? e.g. chair, clutter, cable"
+                className="min-w-48 flex-1 rounded-xl border border-line bg-panel-2 px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
+              />
+              <button
+                onClick={() => void removeThing()}
+                disabled={promptRemoving || !removePrompt.trim()}
+                className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-background transition hover:brightness-110 disabled:opacity-50"
+              >
+                {promptRemoving ? "Removing…" : "Remove"}
+              </button>
+              <button
+                onClick={() => void undo()}
+                disabled={history.length === 0 || promptRemoving}
+                className="rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:border-accent hover:text-accent disabled:opacity-40"
+              >
+                ↩ Undo
+              </button>
+            </div>
+            {editNote && <p className="mt-2 text-xs text-accent">{editNote}</p>}
+          </div>
+
+          <ModelCatalog
+            models={models}
+            selectedKey={selectedKey}
+            onSelect={(m) => {
+              setSelectedKey(m.key);
+              setEditNote(null);
+            }}
+            loading={catalogLoading}
+            configured={catalogConfigured}
+          />
+
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted">
             <label className="flex min-w-52 flex-1 items-center gap-2">
               {depthAvailable && depthAware ? "Size nudge" : "Size"}
               {depthAvailable && depthAware ? (
                 <input
                   type="range"
-                  min={0.6}
-                  max={1.5}
+                  min={0.4}
+                  max={2}
                   step={0.01}
                   value={nudge}
                   onChange={(e) => setNudge(Number(e.target.value))}
@@ -492,7 +599,7 @@ export default function ProductPlacer() {
                 <input
                   type="range"
                   min={0.04}
-                  max={0.9}
+                  max={0.95}
                   step={0.005}
                   value={width01}
                   onChange={(e) => setWidth01(Number(e.target.value))}
@@ -543,33 +650,20 @@ export default function ProductPlacer() {
             </button>
             <button
               onClick={() => setUse3D((v) => !v)}
-              disabled={!rendererReady}
+              disabled={!rendererReady || !activeModel.builtin}
               className={`rounded-full border px-4 py-1.5 text-xs transition disabled:opacity-40 ${
-                use3D
-                  ? "border-accent text-accent"
-                  : "border-line text-muted hover:text-foreground"
+                use3D ? "border-accent text-accent" : "border-line text-muted hover:text-foreground"
               }`}
             >
               {use3D ? "3D on" : "3D model"}
             </button>
-            <label className="cursor-pointer rounded-full border border-line px-4 py-1.5 text-xs text-muted transition hover:border-accent hover:text-foreground">
-              Upload .glb
-              <input
-                type="file"
-                accept=".glb,.gltf,model/gltf-binary,model/gltf+json"
-                className="sr-only"
-                onChange={(e) => {
-                  void onUploadGlb(e.target.files?.[0]);
-                  e.target.value = "";
-                }}
-              />
-            </label>
             <button
               onClick={() => {
                 setPlacement({ x: 0.5, y: 0.82 });
                 setWidth01(0.16);
                 setNudge(1);
                 setFlip(false);
+                setYaw(0);
               }}
               className="rounded-full border border-line px-4 py-1.5 text-xs text-muted transition hover:text-foreground"
             >
@@ -579,16 +673,11 @@ export default function ProductPlacer() {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="max-w-lg text-sm text-muted">
-              <span className="text-foreground">{PRODUCT.name}</span> · {PRODUCT.material} ·{" "}
-              {PRODUCT.widthCm}cm wide × {PRODUCT.heightCm}cm tall
-              {use3D
-                ? usedModel
-                  ? ` · 3D model${glbName ? ` (${glbName})` : ""}`
-                  : " · 3D placeholder"
-                : ""}
-              {placedMeters !== null && depthAware
-                ? ` · ~${placedMeters.toFixed(1)}m away`
-                : ""}
+              <span className="text-foreground">{activeModel.name}</span>
+              {" · "}
+              {activeModel.builtin ? "Built-in" : "From catalogue"}
+              {use3D && usedModel ? " · 3D" : ""}
+              {placedMeters !== null && depthAware ? ` · ~${placedMeters.toFixed(1)}m away` : ""}
               {fileName ? ` · ${fileName}` : ""}
             </p>
             <button

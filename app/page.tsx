@@ -345,7 +345,7 @@ export default function Home() {
             href="/place"
             className="rounded-full border border-line px-4 py-1.5 text-xs text-muted transition hover:text-foreground"
           >
-            Place a product
+            Open studio
           </a>
           {result && providerChip}
           {stage === "results" && (

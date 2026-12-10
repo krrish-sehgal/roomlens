@@ -76,6 +76,7 @@ function fitToSize(obj: THREE.Object3D, heightM: number): void {
 
 export async function createLampRenderer(
   glbUrl = "/products/lamp.glb",
+  heightM = LAMP_HEIGHT_M,
 ): Promise<LampRenderer> {
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
@@ -106,7 +107,7 @@ export async function createLampRenderer(
   try {
     const gltf = await new GLTFLoader().loadAsync(glbUrl);
     group = gltf.scene;
-    fitToSize(group, LAMP_HEIGHT_M);
+    fitToSize(group, heightM);
     group.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) {
         const m = o as THREE.Mesh;
