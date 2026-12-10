@@ -6,6 +6,7 @@ import re
 import sys
 import threading
 import types
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -79,6 +80,7 @@ SAM3_PROMPTS = (
     "clock",
     "ceiling fan",
 )
+
 
 app = FastAPI(title="Stanza Vision Service")
 app.add_middleware(
@@ -282,6 +284,66 @@ def lama_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
     out = sess.run(None, {"image": img_t, "mask": mask_t})[0]
     out = np.clip(out[0].transpose(1, 2, 0), 0, 255).astype(np.uint8)
     return Image.fromarray(out).resize((W, H))
+
+
+def gemini_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+
+    marked = np.array(image.convert("RGB")).copy()
+    selected = mask > 0
+    marked[selected] = (
+        marked[selected].astype(np.float32) * 0.35
+        + np.array([255, 0, 0], dtype=np.float32) * 0.65
+    ).astype(np.uint8)
+    buf = io.BytesIO()
+    Image.fromarray(marked).save(buf, format="PNG")
+    prompt = (
+        "The red highlighted area marks the object(s) to remove. Remove the "
+        "object(s) inside the marked area and reconstruct the wall and floor "
+        "behind them naturally, keeping the rest of the photo unchanged. Remove "
+        "all red highlighting from the final photo."
+    )
+    response = requests.post(
+        GEMINI_IMAGE_URL,
+        headers={"content-type": "application/json", "x-goog-api-key": api_key},
+        json={
+            "contents": [
+                {
+                    "parts": [
+                        {"text": prompt},
+                        {
+                            "inlineData": {
+                                "mimeType": "image/png",
+                                "data": base64.b64encode(buf.getvalue()).decode(),
+                            }
+                        },
+                    ]
+                }
+            ],
+            "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]},
+        },
+        timeout=120,
+    )
+    if not response.ok:
+        raise RuntimeError(f"Gemini API {response.status_code}: {response.text}")
+    try:
+        result = response.json()
+    except ValueError as exc:
+        raise RuntimeError(f"Gemini API returned invalid JSON: {response.text}") from exc
+
+    for candidate in result.get("candidates", []):
+        for part in candidate.get("content", {}).get("parts", []):
+            inline = part.get("inlineData") or part.get("inline_data") or {}
+            data = inline.get("data")
+            if data:
+                output = Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
+                if output.size != image.size:
+                    output = output.resize(image.size, Image.Resampling.LANCZOS)
+                return output
+    detail = result.get("promptFeedback") or result.get("error") or result
+    raise RuntimeError(f"Gemini API returned no image: {detail}")
 
 
 def diffusion_inpaint(image: Image.Image, mask: np.ndarray) -> Image.Image:
@@ -557,6 +619,7 @@ def remove(req: RemoveReq):
         image = decode_data_url(req.image)
         W, H = image.size
         bgr = cv2.cvtColor(np.array(image), cv2.COLOR_RGB2BGR)
+        notes = []
         for obj in req.objects:
             mask_png = obj.get("maskPng", "")
             if not mask_png:
@@ -566,16 +629,37 @@ def remove(req: RemoveReq):
             binary = (mask > 127).astype(np.uint8)
             binary = cv2.dilate(binary, np.ones((11, 11), np.uint8))
             mask_area = float(binary.mean())
+            gemini_error = None
             if mask_area > 0.02:
+                pil = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+                if os.environ.get("GEMINI_API_KEY"):
+                    try:
+                        out = gemini_inpaint(pil, binary)
+                        bgr = cv2.cvtColor(np.array(out), cv2.COLOR_RGB2BGR)
+                        continue
+                    except Exception as exc:
+                        gemini_error = str(exc)
                 try:
-                    pil = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
                     out = diffusion_inpaint(pil, binary)
                     bgr = cv2.cvtColor(np.array(out), cv2.COLOR_RGB2BGR)
+                    if gemini_error:
+                        notes.append(
+                            f"Gemini removal failed ({gemini_error}); used LaMa fallback."
+                        )
                     continue
-                except Exception:
-                    pass
+                except Exception as exc:
+                    if gemini_error:
+                        notes.append(
+                            f"Gemini removal failed ({gemini_error}); LaMa also failed "
+                            f"({exc}); used Telea fallback."
+                        )
+                    else:
+                        notes.append(f"LaMa removal failed ({exc}); used Telea fallback.")
             bgr = cv2.inpaint(bgr, binary, 6, cv2.INPAINT_TELEA)
-        return {"jpeg": jpeg_data_url(bgr)}
+        result = {"jpeg": jpeg_data_url(bgr)}
+        if notes:
+            result["note"] = " ".join(notes)
+        return result
 
 
 STRUCTURAL_IDS = {0, 1, 2, 3, 5, 8, 14}
