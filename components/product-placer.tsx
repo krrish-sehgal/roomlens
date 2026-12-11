@@ -50,7 +50,8 @@ export default function ProductPlacer() {
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [roomDataUrl, setRoomDataUrl] = useState<string | null>(null);
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [past, setPast] = useState<HistoryEntry[]>([]);
+  const [future, setFuture] = useState<HistoryEntry[]>([]);
 
   const [removePrompt, setRemovePrompt] = useState("");
   const [promptRemoving, setPromptRemoving] = useState(false);
@@ -315,7 +316,8 @@ export default function ProductPlacer() {
       setRoomDataUrl(dataUrl);
       setFileName(file.name);
       setHasImage(true);
-      setHistory([]);
+      setPast([]);
+      setFuture([]);
       setScan(null);
       setPlacedMeters(null);
       setReady((v) => v + 1);
@@ -339,7 +341,8 @@ export default function ProductPlacer() {
     setEditNote(null);
     try {
       const out = await removeByPrompt(roomDataUrl, thing);
-      setHistory((h) => [...h.slice(-9), prev]);
+      setPast((p) => [...p.slice(-19), prev]);
+      setFuture([]);
       setRemovePrompt("");
       await applyEdited(out);
     } catch (err) {
@@ -350,10 +353,21 @@ export default function ProductPlacer() {
   };
 
   const undo = async () => {
-    if (!history.length) return;
-    const prev = history[history.length - 1];
-    setHistory((h) => h.slice(0, -1));
+    if (!past.length || promptRemoving) return;
+    const prev = past[past.length - 1];
+    const current: HistoryEntry = { image: roomDataUrl ?? prev.image, scan };
+    setPast((p) => p.slice(0, -1));
+    setFuture((f) => [current, ...f]);
     await applyEdited(prev.image, prev.scan);
+  };
+
+  const redo = async () => {
+    if (!future.length || promptRemoving) return;
+    const next = future[0];
+    const current: HistoryEntry = { image: roomDataUrl ?? next.image, scan };
+    setFuture((f) => f.slice(1));
+    setPast((p) => [...p, current]);
+    await applyEdited(next.image, next.scan);
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -562,10 +576,17 @@ export default function ProductPlacer() {
               </button>
               <button
                 onClick={() => void undo()}
-                disabled={history.length === 0 || promptRemoving}
+                disabled={past.length === 0 || promptRemoving}
                 className="rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:border-accent hover:text-accent disabled:opacity-40"
               >
                 ↩ Undo
+              </button>
+              <button
+                onClick={() => void redo()}
+                disabled={future.length === 0 || promptRemoving}
+                className="rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:border-accent hover:text-accent disabled:opacity-40"
+              >
+                ↪ Redo
               </button>
             </div>
             {editNote && <p className="mt-2 text-xs text-accent">{editNote}</p>}
